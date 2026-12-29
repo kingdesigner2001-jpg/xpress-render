@@ -39,6 +39,48 @@ main{max-width:1500px;margin:0 auto;padding:18px 20px 40px}
 .pvhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border-radius:999px;padding:6px 13px;min-height:36px;font-size:13px}
+.tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--ln)}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:10px 14px;font-size:14px;color:var(--mut)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--gold);font-weight:600}
+.tabs .new,.home .new{background:var(--gold);color:#16130e;border-radius:4px;font-size:10px;padding:1px 5px;margin-left:6px;font-weight:700;vertical-align:2px}
+.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.home button{text-align:left;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;min-height:120px;background:var(--p);border:1px solid var(--ln)}
+.home button:hover{border-color:var(--gold)}
+.home b{font-size:15px;color:var(--ink)}.home span{font-size:12.5px;color:var(--mut);line-height:1.45}.home i{font-style:normal;color:var(--gold);font-size:13px;margin-top:auto}
+.home .n{color:var(--gold);font-size:12px;letter-spacing:.1em}
+details.acc{border:1px solid var(--ln);border-radius:10px;padding:0;margin:10px 0 0;background:var(--p2)}
+details.acc>summary{padding:11px 14px;font-size:14px;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between}
+details.acc>summary::after{content:'+';color:var(--gold)}details.acc[open]>summary::after{content:'–'}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>.accb{padding:0 14px 14px}
+#a3{display:grid;grid-template-columns:200px minmax(0,1fr) 290px;gap:14px;align-items:start}
+#a3[hidden]{display:none}
+.a3bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.a3col{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:12px}
+#a3List{display:flex;flex-direction:column;gap:8px;max-height:72vh;overflow:auto}
+.a3pg{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:8px;background:#0b0b0b;text-align:left;font-size:11.5px;color:var(--mut)}
+.a3pg canvas{width:100%;height:auto;border-radius:3px;display:block}
+.a3pg.on{border-color:var(--gold);color:var(--ink)}
+.a3stage{position:relative;line-height:0}
+.a3stage canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#a3Ov{position:absolute;inset:0}
+.a3slot{position:absolute;cursor:pointer;border-radius:2px;outline:1.5px dashed transparent}
+.a3slot:hover{outline-color:rgba(196,170,128,.6)}
+.a3slot.on{outline:2.5px solid var(--gold);background:rgba(196,170,128,.12)}
+.a3slot.over{outline:2.5px solid var(--gold2);background:rgba(224,200,153,.2)}
+.a3slot .x{position:absolute;right:6px;top:6px;min-height:26px;padding:2px 8px;background:rgba(0,0,0,.7);font-size:12px;line-height:1.2}
+.lays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lay{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 4px;font-size:11.5px;color:var(--mut)}
+.lay svg{width:46px;height:33px;color:var(--mut)}
+.lay[aria-pressed=true]{border-color:var(--gold);color:var(--ink)}.lay[aria-pressed=true] svg{color:var(--gold)}
+#a3Pool{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.a3im{margin:0;flex:none;width:112px;cursor:grab}
+.a3im img{width:112px;height:76px;object-fit:cover;border-radius:6px;display:block;border:2px solid transparent}
+.a3im:hover img{border-color:var(--gold)}
+.a3im figcaption{font-size:11px;color:var(--gold);margin-top:3px}.a3im.free figcaption{color:var(--mut)}
+.a3pool{grid-column:1/-1}
+#a3New{margin-top:10px;padding:10px;border:1px solid var(--gold);border-radius:10px}
+@media (max-width:1100px){#a3{grid-template-columns:1fr}#a3List{flex-direction:row;overflow-x:auto;max-height:none}.a3pg{flex:none;width:150px}.home{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .psrow{display:flex;gap:8px;align-items:center}.psrow select,.psrow input{flex:1}.psrow button{flex:none}
 .tonerow{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:12px;align-items:flex-start}.gbr{flex-basis:100%;height:0}.glab{font-size:12px;color:var(--mut);align-self:center;margin:0 2px 0 6px}.glab:first-child{margin-left:0}
 .chip[aria-pressed=true]{background:var(--gold);color:#16130e;border-color:var(--gold);font-weight:600}
@@ -143,7 +185,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
     <button id="bDir">Thêm thư mục</button>
     <button id="bSave" disabled>Lưu dự án</button>
     <button id="bUndo" disabled>Hoàn tác</button>
-    <button id="bAll" disabled>Xem toàn bộ file</button>
+    <button id="bAll" disabled>Xem trước</button>
     <button id="bPdf" class="pri" disabled>Xuất PDF</button>
     <button id="bUpd">Cập nhật <span class="badge" id="updBadge" hidden>Mới</span></button>
     <button id="bInstall" hidden>Cài thành app</button>
@@ -156,6 +198,14 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
 <input id="fLogo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
 
 <main>
+  <nav class="tabs" id="tabs" aria-label="Chọn công việc"><button data-tab="pdf" aria-pressed="true">Hồ sơ PDF và ảnh bìa</button><button data-tab="a3" aria-pressed="false">Bản in A3<span class="new">MỚI</span></button></nav>
+  <div class="home" id="home">
+    <button data-go="pdf"><span class="n">01</span><b>Hồ sơ PDF</b><span>Bìa, mục lục, trang ngắt từng phòng, gộp 2 đến 3 ảnh mỗi trang, bản nhẹ gửi Zalo.</span><i>Bắt đầu →</i></button>
+    <button data-go="fb"><span class="n">02</span><b>Ảnh bìa Facebook</b><span>9 kiểu bìa, tone sáng hoặc tối, đủ khổ ngang, dọc, vuông, A3.</span><i>Bắt đầu →</i></button>
+    <button data-go="a3"><span class="n">03</span><b>Bản in A3<span class="new">MỚI</span></b><span>Dàn trang A3 ngang để in trả hồ sơ cho khách: 8 bố cục, kéo thả ảnh, hoặc để app tự dàn.</span><i>Bắt đầu →</i></button>
+    <button data-go="proj"><span class="n">04</span><b>Dự án đã lưu</b><span>Mở lại dự án cũ với đủ ảnh, bố cục và thông tin, hoặc mở file dự án .zip.</span><i>Mở →</i></button>
+  </div>
+  <div id="pdfWork">
   <div class="top">
     <section class="panel pv" aria-label="Xem trước">
       <div class="pvhead">
@@ -186,13 +236,14 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
     </section>
 
     <section class="panel" aria-label="Thông tin hồ sơ">
-      <h2>Bộ mẫu thương hiệu</h2>
+      <details class="acc" style="margin-top:0"><summary>Bộ mẫu thương hiệu</summary><div class="accb">
       <p class="hint" style="margin:0 0 6px">Lưu kiểu bìa, tone, font, logo, liên hệ và logo chìm để dùng lại cho từng công ty hoặc khách.</p>
       <div class="psrow"><select id="psSel" aria-label="Chọn bộ mẫu"></select><button class="sm" id="psDel" disabled>Xoá</button></div>
       <div class="psrow" style="margin-top:8px"><input id="psName" placeholder="Tên bộ mẫu mới, VD: Xpress Design" aria-label="Tên bộ mẫu" maxlength="60"><button class="sm pri" id="psSave">Lưu bộ hiện tại</button></div>
       <div class="tools" style="margin-top:8px"><button class="sm" id="psExport" disabled>Xuất bộ mẫu (.json)</button><button class="sm" id="psImport">Nhập bộ mẫu</button></div>
       <div class="msg" id="psMsg"></div>
-      <h2 style="margin-top:16px">Thông tin dự án</h2>
+      </div></details>
+      <details class="acc" open><summary>Thông tin dự án</summary><div class="accb">
       <label for="project">Tên dự án (để trống thì ghép cơ bản: chỉ có ảnh)</label>
       <input id="project" placeholder="VD: NHÀ PHỐ CHỊ LAN - VINHOMES OCEAN PARK">
       <div class="row2">
@@ -211,8 +262,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
       <textarea id="highlights" placeholder="4 tầng · 12 không gian&#10;Phong cách Organic Modern&#10;Gỗ óc chó, đá travertine"></textarea>
       <label for="subtitle">Dòng phụ đề</label>
       <input id="subtitle" value="INTERIOR DESIGN">
-
-      <h2 style="margin-top:16px">Font, nền, logo</h2>
+      </div></details>
+      <details class="acc"><summary>Font và logo</summary><div class="accb">
       <label for="font">Font tên dự án và tên không gian</label>
       <select id="font"></select>
       <label>Logo</label>
@@ -221,9 +272,12 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
       <label for="logoScale">Cỡ logo</label>
       <div class="range"><input id="logoScale" type="range" min="50" max="250" step="5" value="100"><output id="logoOut">100%</output></div>
       <label class="check"><input id="logoBreaks" type="checkbox" checked> In logo nhỏ trên trang ngắt</label>
+      </div></details>
+      <details class="acc" open><summary>Xuất file</summary><div class="accb">
       <label for="mode">Kiểu ghép</label>
       <select id="mode"><option value="full">Đầy đủ: bìa, trang ngắt, ảnh</option><option value="basic">Cơ bản: chỉ có ảnh</option></select>
-      <h2 style="margin-top:16px">Xuất file</h2>
+      <label for="perPage">Số ảnh mỗi trang</label>
+      <select id="perPage"><option value="1">1 ảnh mỗi trang</option><option value="3">Gộp 2 đến 3 ảnh mỗi trang, giữ nguyên khung ảnh</option></select>
       <label for="quality">Chất lượng</label>
       <select id="quality"><option value="hq">Nét: ảnh rộng 2048px, để in hoặc gửi email</option><option value="zalo">Nhẹ: dưới 25 MB để gửi Zalo</option></select>
       <label class="check"><input id="optToc" type="checkbox" checked> Trang mục lục sau bìa (bấm tên phòng để nhảy tới trang)</label>
@@ -242,10 +296,57 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
       <p class="hint">Chưa có logo thì app dùng tên đơn vị thiết kế làm chữ chìm.</p>
       <div class="tools" style="margin-top:10px"><button class="sm" id="bPvToc">Xem trang mục lục</button><button class="sm" id="bPvContact">Xem trang liên hệ</button><button class="sm" id="bPvWm">Xem logo chìm</button></div>
       <label class="check"><input id="remember" type="checkbox" checked> Nhớ đơn vị thiết kế, logo, font và nền trên máy này</label>
+      </div></details>
       <div class="bar" id="pbar" hidden><i></i></div>
       <div class="msg" id="pdfMsg"></div>
     </section>
   </div>
+
+  </div>
+
+  <section id="a3" hidden aria-label="Bản in A3">
+    <div class="a3bar">
+      <div><h2 style="margin:0" id="a3PgTitle">Bản in A3 ngang</h2><p class="hint" style="margin:2px 0 0" id="a3Count"></p></div>
+      <div class="tools"><button id="a3Auto">Tự dàn lại</button><button id="a3All">Xem trước toàn bộ</button><select id="a3Dpi" aria-label="Độ nét khi in" style="width:auto"><option value="150">Nhẹ 150 dpi</option><option value="200">Chuẩn 200 dpi</option><option value="300">In đẹp 300 dpi</option></select><button id="a3Pdf" class="pri" disabled>Xuất PDF in A3</button></div>
+    </div>
+    <div class="a3col">
+      <h2 style="margin-top:0">Các trang</h2>
+      <div id="a3List"></div>
+      <div class="tools" style="margin-top:10px"><button class="sm" id="a3Add">+ Thêm trang</button><button class="sm" id="a3Del">Xoá trang</button></div>
+      <div id="a3New" hidden>
+        <p class="hint" style="margin:0 0 6px">Trang mới có mấy ảnh?</p>
+        <div class="chips" id="a3NewN"><button class="chip" data-n="1">1</button><button class="chip" data-n="2">2</button><button class="chip" data-n="3">3</button><button class="chip" data-n="4">4</button></div>
+        <div class="lays" id="a3NewL" style="margin-top:8px"></div>
+        <p class="hint">Bấm một bố cục để chèn trang ngay sau trang đang chọn, rồi kéo ảnh từ kho vào.</p>
+      </div>
+    </div>
+    <div>
+      <div class="a3stage"><canvas id="a3Cv" width="1200" height="848"></canvas><div id="a3Ov"></div></div>
+      <div class="bar" id="a3Bar" hidden><i></i></div>
+      <div class="msg" id="a3Msg"></div>
+    </div>
+    <div class="a3col">
+      <h2 style="margin-top:0">Bố cục trang này</h2>
+      <div class="lays" id="a3Layouts"></div>
+      <h2 style="margin-top:14px">Viền trang</h2>
+      <div class="chips" id="a3Border"><button class="chip" data-b="bleed">Tràn viền</button><button class="chip" data-b="thin">Viền mỏng</button><button class="chip" data-b="wide">Viền rộng</button></div>
+      <label for="a3Mm">Độ rộng viền</label>
+      <div class="range"><input id="a3Mm" type="range" min="3" max="30" step="1" value="14"><output id="a3MmOut">14 mm</output></div>
+      <label for="a3Gap">Khe giữa các ảnh</label>
+      <div class="range"><input id="a3Gap" type="range" min="0" max="12" step="1" value="4"><output id="a3GapOut">4 mm</output></div>
+      <h2 style="margin-top:14px">Trong file in</h2>
+      <label class="check"><input id="a3Cover" type="checkbox" checked> Trang bìa A3</label>
+      <label class="check"><input id="a3Toc" type="checkbox" checked> Trang mục lục</label>
+      <label class="check"><input id="a3Contact" type="checkbox"> Trang liên hệ cuối file</label>
+      <label class="check"><input id="a3Cap" type="checkbox" checked> Dòng tên phòng, tên dự án và số trang</label>
+      <p class="hint">Bìa dùng kiểu bìa, tone, màu nền, font và logo đang chọn ở mục Hồ sơ PDF. Tone sáng in nền giấy trắng ngà, tone tối in nền tối.</p>
+    </div>
+    <div class="a3col a3pool">
+      <div class="pvhead"><h2 style="margin:0">Kho ảnh</h2><span class="hint" id="a3PoolInfo"></span></div>
+      <p class="hint" style="margin:4px 0 8px">Kéo ảnh thả vào ô trên trang, hoặc bấm một ô rồi bấm ảnh. Kéo ảnh giữa các ô để đổi chỗ, kéo trang trong danh sách để đổi thứ tự.</p>
+      <div id="a3Pool"></div>
+    </div>
+  </section>
 
   <div class="drop big" id="drop">
     <h2>Kéo thả ảnh hoặc cả thư mục ảnh vào đây</h2>
@@ -2733,7 +2834,7 @@ let logo = null; // {src: dataURL, onDark: canvas, onLight: canvas}
 
 /* ============================ lưu trên máy ============================ */
 const LS = 'xpress.profile.v1';
-const EXTRA_IDS = ['quality', 'optToc', 'optContact', 'ctThanks', 'ctPhone', 'ctEmail', 'ctWeb', 'ctAddr', 'optWm', 'wmPos', 'wmOpacity'];
+const EXTRA_IDS = ['perPage', 'quality', 'optToc', 'optContact', 'ctThanks', 'ctPhone', 'ctEmail', 'ctWeb', 'ctAddr', 'optWm', 'wmPos', 'wmOpacity'];
 const LS_OLD = 'd3share.profile.v1';
 function saveProfile() {
   try {
@@ -3320,8 +3421,8 @@ async function renderBreak(sec, k) {
 /* ============================ tone chung, mục lục, liên hệ, logo chìm ============================ */
 function toneT() { return THEMES[opt.theme]; }
 const v$ = id => $(id).value.trim();
-async function renderToc(k, list) {
-  const F = FORMATS[opt.format], W = F.w, H = F.h, T = toneT(), fam = opt.font, P = info();
+async function renderToc(k, list, fmt = opt.format) {
+  const F = FORMATS[fmt], W = F.w, H = F.h, T = toneT(), fam = opt.font, P = info();
   await Promise.all([ensureFont(fam), ensureFont('montserrat')]);
   const { c, ctx } = mkCanvas(W, H, k);
   ctx.fillStyle = rgb(T.bg); ctx.fillRect(0, 0, W, H);
@@ -3371,8 +3472,8 @@ function drawQR(ctx, q, x, y, size) {
   ctx.fillStyle = '#fff'; ctx.fillRect(x, y, size, size); ctx.fillStyle = '#141414';
   for (let r = 0; r < n; r++) for (let cc = 0; cc < n; cc++) if (q.isDark(r, cc)) ctx.fillRect(x + (cc + 2) * cell, y + (r + 2) * cell, cell + .4, cell + .4);
 }
-async function renderContact(k) {
-  const F = FORMATS[opt.format], W = F.w, H = F.h, T = toneT(), fam = opt.font, P = info();
+async function renderContact(k, fmt = opt.format) {
+  const F = FORMATS[fmt], W = F.w, H = F.h, T = toneT(), fam = opt.font, P = info();
   await Promise.all([ensureFont(fam), ensureFont('montserrat')]);
   const { c, ctx } = mkCanvas(W, H, k);
   ctx.fillStyle = rgb(T.bg); ctx.fillRect(0, 0, W, H);
@@ -3438,7 +3539,8 @@ function layoutData(useIds) {
     fields: Object.fromEntries(FIELD_IDS.map(i => [i, $(i).value])),
     opt: { style: opt.style, format: opt.format, theme: opt.theme, font: opt.font, logoScale: opt.logoScale },
     sections: sections.map(s => ({ key: s.key, sort: s.sort || null, floor_vi: s.floor_vi, floor_en: s.floor_en, vi: s.vi, en: s.en, note: s.note, files: s.files.map(key) })),
-    cover: cover.map(id => id ? key(id) : null), coverAuto };
+    cover: cover.map(id => id ? key(id) : null), coverAuto,
+    a3: { touched: a3.touched, border: a3.border, mm: a3.mm, gap: a3.gap, dpi: a3.dpi, cover: a3.cover, toc: a3.toc, contact: a3.contact, cap: a3.cap, pages: a3.pages.map(p => ({ layout: p.layout, slots: p.slots.map(id => id ? key(id) : null) })) } };
 }
 function mergeGroups(list) {
   for (const ns of list) {
@@ -3462,7 +3564,14 @@ function applyLayout(L, byKey) {
   if (L.opt) { for (const k2 of Object.keys(lists)) if (L.opt[k2] && lists[k2][L.opt[k2]]) opt[k2] = L.opt[k2];
     if (L.opt.logoScale) { opt.logoScale = +L.opt.logoScale; $('logoScale').value = opt.logoScale; $('logoOut').textContent = opt.logoScale + '%'; } }
   if (L.folder) folderName = L.folder;
+  if (L.a3) {
+    for (const k2 of ['border', 'gap', 'dpi', 'cover', 'toc', 'contact', 'cap']) if (L.a3[k2] != null) a3[k2] = L.a3[k2];
+    if (L.a3.mm) a3.mm = { ...a3.mm, ...L.a3.mm };
+    a3.pages = (L.a3.pages || []).filter(p => LAYOUTS[p.layout]).map(p => ({ id: uid(), sid: null, layout: p.layout, slots: (p.slots || []).map(k2 => k2 && byKey.get(k2) || null) }));
+    a3.touched = !!L.a3.touched && a3.pages.length > 0; a3.sel = 0;
+  } else { a3.touched = false; }
   cleanup(); renderOptions(); renderAll();
+  if (!a3.touched) a3Auto();
 }
 // nhớ bố cục theo tên thư mục
 let autoTimer = 0, holdAuto = false;
@@ -3711,12 +3820,12 @@ function renderSecs() {
   </section>`).join('');
   $('bUndo').disabled = !hist.length;
 }
-function renderAll() { renderSecs(); renderSlots(); renderPool(); schedulePreview(); scheduleAuto(); $('bSave').disabled = $('bZip').disabled = !totalImgs(); }
+function renderAll() { renderSecs(); renderSlots(); renderPool(); schedulePreview(); scheduleAuto(); $('bSave').disabled = $('bZip').disabled = !totalImgs(); $('home').hidden = totalImgs() > 0; if (!$('a3').hidden) { a3Sync(); renderA3(); } }
 
 /* ============================ hoàn tác ============================ */
-const snap = () => JSON.stringify({ sections, cover, coverAuto });
+const snap = () => JSON.stringify({ sections, cover, coverAuto, a3p: a3.pages, a3t: a3.touched });
 function push(st = snap()) { hist.push(st); if (hist.length > 60) hist.shift(); $('bUndo').disabled = false; }
-function undo() { const st = hist.pop(); if (!st) return; const o = JSON.parse(st); sections = o.sections; cover = o.cover; coverAuto = o.coverAuto; renderAll(); }
+function undo() { const st = hist.pop(); if (!st) return; const o = JSON.parse(st); sections = o.sections; cover = o.cover; coverAuto = o.coverAuto; if (o.a3p) { a3.pages = o.a3p; a3.touched = o.a3t; a3.sel = Math.min(a3.sel, Math.max(0, a3.pages.length - 1)); } renderAll(); }
 
 function autoCover() { if (!coverAuto) return; const f = sections.filter(s => s.files.length).map(s => s.files[0]).slice(0, 3); cover = [f[0] || null, f[1] || null, f[2] || null]; }
 function cleanup() {
@@ -4027,19 +4136,319 @@ $('fPreset').onchange = async e => {
 };
 renderPresets('');
 
+/* ============================ bản in A3 ngang ============================ */
+const A3MM = { w: 420, h: 297 };
+const A3DPI = { 150: 'Nhẹ 150 dpi', 200: 'Chuẩn 200 dpi', 300: 'In đẹp 300 dpi' };
+const LAYOUTS = {
+  l1:  { n: 1, name: '1 ảnh lớn', r: [[0, 0, 1, 1]] },
+  l2:  { n: 2, name: '2 ảnh đều', r: [[0, 0, .5, 1], [.5, 0, .5, 1]] },
+  l2b: { n: 2, name: '1 lớn + 1 nhỏ', r: [[0, 0, .64, 1], [.64, 0, .36, 1]] },
+  l3a: { n: 3, name: '1 lớn + 2 nhỏ', r: [[0, 0, .62, 1], [.62, 0, .38, .5], [.62, .5, .38, .5]] },
+  l3b: { n: 3, name: '1 dọc + 2 ngang', r: [[0, 0, .36, 1], [.36, 0, .64, .5], [.36, .5, .64, .5]] },
+  l3c: { n: 3, name: '3 cột', r: [[0, 0, 1 / 3, 1], [1 / 3, 0, 1 / 3, 1], [2 / 3, 0, 1 / 3, 1]] },
+  l4a: { n: 4, name: 'Lưới 4', r: [[0, 0, .5, .5], [.5, 0, .5, .5], [0, .5, .5, .5], [.5, .5, .5, .5]] },
+  l4b: { n: 4, name: '1 lớn + 3 nhỏ', r: [[0, 0, .66, 1], [.66, 0, .34, 1 / 3], [.66, 1 / 3, .34, 1 / 3], [.66, 2 / 3, .34, 1 / 3]] },
+};
+const BORDERS = { bleed: 'Tràn viền', thin: 'Viền mỏng', wide: 'Viền rộng' };
+const a3 = { pages: [], sel: 0, slot: -1, touched: false, border: 'wide', mm: { thin: 6, wide: 14 }, gap: 4, dpi: 200, cover: true, toc: true, contact: false, cap: true };
+const isPortrait = id => { const im = imgs.get(id); return im && im.h > im.w * 1.05; };
+function a3Chunks(ids) {
+  const n = ids.length; if (!n) return [];
+  if (n <= 4) return [ids.slice()];
+  const out = []; let i = 0;
+  while (n - i > 0) { const left = n - i; const take = left === 4 ? 2 : left >= 3 ? 3 : left; out.push(ids.slice(i, i + take)); i += take; }
+  return out;
+}
+function a3Pick(ids) {
+  const n = ids.length;
+  if (n === 1) return { layout: 'l1', slots: ids };
+  if (n === 2) return { layout: isPortrait(ids[0]) || isPortrait(ids[1]) ? 'l2' : 'l2b', slots: ids };
+  if (n === 3) {
+    const p = ids.findIndex(isPortrait);
+    if (p >= 0) { const s = [ids[p], ...ids.filter((_, i) => i !== p)]; return { layout: 'l3b', slots: s }; }
+    return { layout: 'l3a', slots: ids };
+  }
+  return { layout: ids.some(isPortrait) ? 'l4a' : 'l4b', slots: ids.slice(0, 4) };
+}
+function a3Auto() {
+  a3.pages = [];
+  for (const s of sections) for (const ch of a3Chunks(s.files)) { const pk = a3Pick(ch); a3.pages.push({ id: uid(), sid: s.id, layout: pk.layout, slots: pk.slots.slice() }); }
+  a3.sel = Math.min(a3.sel, Math.max(0, a3.pages.length - 1)); a3.slot = -1; a3.touched = false;
+}
+function a3Sync() {
+  // bỏ ảnh đã xoá, giữ bố cục anh đã chỉnh; chưa chỉnh thì dàn lại theo ảnh mới
+  if (!a3.touched) { a3Auto(); return; }
+  const live = new Set(sections.flatMap(s => s.files));
+  for (const p of a3.pages) p.slots = p.slots.map(id => id && live.has(id) ? id : null);
+}
+function a3Sec(p) {
+  const id = p.slots.find(Boolean);
+  return (id && secOf(id)) || sections.find(s => s.id === p.sid) || null;
+}
+function a3Geom(Wpx) {
+  const u = Wpx / A3MM.w, H = Math.round(A3MM.h * u);
+  const m = a3.border === 'bleed' ? 0 : a3.mm[a3.border] * u;
+  const band = a3.cap ? 15 * u : (a3.border === 'bleed' ? 0 : m);
+  const box = { x: m, y: m, w: Wpx - 2 * m, h: H - m - band };
+  return { W: Wpx, H, u, m, band, box, gap: a3.gap * u };
+}
+function a3Rects(p, G) {
+  const L = LAYOUTS[p.layout] || LAYOUTS.l1, { box, gap } = G, e = 1e-6;
+  return L.r.map(([fx, fy, fw, fh]) => {
+    const x0 = box.x + fx * box.w + (fx > e ? gap / 2 : 0), x1 = box.x + (fx + fw) * box.w - (fx + fw < 1 - e ? gap / 2 : 0);
+    const y0 = box.y + fy * box.h + (fy > e ? gap / 2 : 0), y1 = box.y + (fy + fh) * box.h - (fy + fh < 1 - e ? gap / 2 : 0);
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  });
+}
+async function renderA3Page(p, Wpx, num, opts = {}) {
+  const G = a3Geom(Wpx), T = toneT(), fam = opt.font, P = info();
+  await Promise.all([ensureFont(fam), ensureFont('montserrat'), ensureFont('cormorant')]);
+  const c = document.createElement('canvas'); c.width = G.W; c.height = G.H;
+  const ctx = c.getContext('2d');
+  const paper = T.dark ? T.bg : [246, 243, 238];
+  ctx.fillStyle = rgb(paper); ctx.fillRect(0, 0, G.W, G.H);
+  const rects = a3Rects(p, G);
+  for (let i = 0; i < rects.length; i++) {
+    const r = rects[i], id = p.slots[i];
+    const b = id ? await getBmp(id, Math.min(4096, r.w * (r.h > r.w ? 1.6 : 1.15))) : null;
+    if (b) drawCoverImg(ctx, b, r.x, r.y, r.w, r.h, T);
+    else if (opts.empty) { ctx.fillStyle = T.dark ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.06)'; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.strokeStyle = T.dark ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.3)'; ctx.setLineDash([10 * G.u / 4, 8 * G.u / 4]); ctx.lineWidth = Math.max(1, G.u * .4); ctx.strokeRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2); ctx.setLineDash([]);
+      const fs = Math.max(10, 5 * G.u); ctx.font = `500 ${fs}px Montserrat, sans-serif`; ctx.fillStyle = T.dark ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.45)'; ctx.textAlign = 'center'; ctx.fillText('Kéo ảnh vào đây', r.x + r.w / 2, r.y + r.h / 2); ctx.textAlign = 'left'; }
+  }
+  const wm = wmSettings(); if (wm) for (let i = 0; i < rects.length; i++) if (p.slots[i]) { ctx.save(); ctx.beginPath(); ctx.rect(rects[i].x, rects[i].y, rects[i].w, rects[i].h); ctx.clip(); ctx.translate(rects[i].x, rects[i].y); drawWatermark(ctx, rects[i].w, rects[i].h, wm); ctx.restore(); }
+  if (a3.cap) {
+    const u = G.u, s = a3Sec(p), x0 = Math.max(G.m, 12 * u), x1 = G.W - x0, by = G.H - G.band;
+    const ink = T.dark ? T.ink : [40, 37, 33], mut = T.dark ? T.mut : [128, 122, 114], acc = T.acc;
+    hline(ctx, x0, x1, by + 3.2 * u, rgb(mut, .45), Math.max(1, .25 * u));
+    const ty = by + 7.2 * u, fs = 3.6 * u;
+    let x = x0;
+    if (s?.floor_vi) x += text(ctx, s.floor_vi.toUpperCase(), x, ty + fs * .2, { size: fs * .62, w: 500, fill: rgb(mut), sp: .5 * u, align: 'left' }) + 3 * u;
+    if (s) x += text(ctx, (s.vi || '').toUpperCase(), x, ty, { fam, size: fs, w: 600, fill: rgb(ink), sp: .35 * u, align: 'left' }) + 3 * u;
+    if (s?.en) text(ctx, s.en, x, ty + fs * .12, { fam: FONTS.cormorant ? 'cormorant/i' : fam, size: fs * .9, w: 400, fill: rgb(acc), align: 'left' });
+    const right = [P.project, num != null ? String(num).padStart(2, '0') : ''].filter(Boolean).join('   ·   ');
+    if (right) text(ctx, right.toUpperCase(), x1, ty + fs * .2, { size: fs * .62, w: 500, fill: rgb(mut), sp: .5 * u, align: 'right' });
+  }
+  c.rects = rects; c.G = G;
+  return c;
+}
+function a3List() {
+  const out = [];
+  if (a3.cover) out.push({ type: 'cover' });
+  if (a3.toc) out.push({ type: 'toc' });
+  const first = out.length;
+  a3.pages.forEach((p, i) => out.push({ type: 'a3', p, i }));
+  if (a3.contact) out.push({ type: 'contact' });
+  return { out, first };
+}
+function a3TocList(L) {
+  // mục lục: mỗi phòng trỏ tới trang đầu tiên của phòng đó
+  const seen = new Set();
+  return L.out.map(q => { if (q.type !== 'a3') return { type: 'x' }; const s = a3Sec(q.p); if (!s || seen.has(s.id)) return { type: 'x' }; seen.add(s.id); return { type: 'break', s }; });
+}
+async function renderA3Any(q, L, Wpx) {
+  const k = Wpx / 2048;
+  if (q.type === 'cover') return renderCover(k, 'a3');
+  if (q.type === 'toc') return renderToc(k, a3TocList(L), 'a3');
+  if (q.type === 'contact') return renderContact(k, 'a3');
+  return renderA3Page(q.p, Wpx, L.out.indexOf(q) + 1);
+}
+
+/* ---- giao diện A3 ---- */
+const layoutIcon = key => { const L = LAYOUTS[key]; return `<svg viewBox="0 0 42 30" aria-hidden="true"><rect x="0.5" y="0.5" width="41" height="29" rx="2" fill="none" stroke="currentColor" opacity=".5"/>${L.r.map(([x, y, w, h]) => `<rect x="${2 + x * 38 + .8}" y="${2 + y * 26 + .8}" width="${w * 38 - 1.6}" height="${h * 26 - 1.6}" rx="1" fill="currentColor" opacity=".8"/>`).join('')}</svg>`; };
+function renderA3Side() {
+  const p = a3.pages[a3.sel];
+  $('a3Layouts').innerHTML = Object.entries(LAYOUTS).map(([k, L]) => `<button class="lay" data-lay="${k}" aria-pressed="${p && p.layout === k}" title="${esc(L.name)}">${layoutIcon(k)}<span>${esc(L.name)}</span></button>`).join('');
+  $('a3Border').querySelectorAll('[data-b]').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === a3.border));
+  $('a3Mm').disabled = a3.border === 'bleed'; $('a3Mm').value = a3.border === 'bleed' ? 0 : a3.mm[a3.border]; $('a3MmOut').textContent = (a3.border === 'bleed' ? 0 : a3.mm[a3.border]) + ' mm';
+  $('a3Gap').value = a3.gap; $('a3GapOut').textContent = a3.gap + ' mm';
+  for (const k of ['cover', 'toc', 'contact', 'cap']) $('a3' + k[0].toUpperCase() + k.slice(1)).checked = a3[k];
+  $('a3Dpi').value = String(a3.dpi);
+}
+const a3Thumbs = new Map(); let a3ThumbRun = 0;
+async function renderA3Pages() {
+  const L = a3List(), run = ++a3ThumbRun;
+  $('a3Count').textContent = `${a3.pages.length} trang ảnh${a3.cover ? ' + bìa' : ''}${a3.toc ? ' + mục lục' : ''}${a3.contact ? ' + liên hệ' : ''}`;
+  $('a3List').innerHTML = a3.pages.map((p, i) => { const s = a3Sec(p); return `<button class="a3pg${i === a3.sel ? ' on' : ''}" data-pg="${i}" draggable="true"><canvas width="168" height="119" data-pc="${i}"></canvas><span>${L.first + i + 1} · ${esc(s ? s.vi : 'Trang trống')} · ${p.slots.filter(Boolean).length} ảnh</span></button>`; }).join('') || '<p class="hint">Chưa có trang. Thêm ảnh rồi bấm Tự dàn lại.</p>';
+  for (let i = 0; i < a3.pages.length; i++) {
+    if (run !== a3ThumbRun) return;
+    const c = await renderA3Page(a3.pages[i], 336, null, { empty: true });
+    const el = document.querySelector(`[data-pc="${i}"]`); if (!el || run !== a3ThumbRun) return;
+    el.width = c.width; el.height = c.height; el.getContext('2d').drawImage(c, 0, 0);
+  }
+}
+let a3Run = 0;
+async function drawA3() {
+  const run = ++a3Run, p = a3.pages[a3.sel], cv = $('a3Cv'), ov = $('a3Ov');
+  if (!p) { ov.innerHTML = ''; const x = cv.getContext('2d'); cv.width = 1200; cv.height = 848; x.fillStyle = '#151513'; x.fillRect(0, 0, cv.width, cv.height); return; }
+  const L = a3List();
+  const c = await renderA3Page(p, 1600, L.first + a3.sel + 1, { empty: true });
+  if (run !== a3Run) return;
+  cv.width = c.width; cv.height = c.height; cv.getContext('2d').drawImage(c, 0, 0);
+  ov.innerHTML = c.rects.map((r, i) => `<div class="a3slot${a3.slot === i ? ' on' : ''}" data-a3slot="${i}" style="left:${r.x / c.width * 100}%;top:${r.y / c.height * 100}%;width:${r.w / c.width * 100}%;height:${r.h / c.height * 100}%" tabindex="0" role="button" aria-label="Ô ảnh ${i + 1}"${p.slots[i] ? ' draggable="true"' : ''}>${p.slots[i] ? `<button class="x" data-a3x="${i}">Bỏ</button>` : ''}</div>`).join('');
+  const s = a3Sec(p);
+  $('a3PgTitle').textContent = `Trang ${L.first + a3.sel + 1} · ${s ? s.vi : 'trang trống'} · ${LAYOUTS[p.layout].name}`;
+}
+function renderA3Pool() {
+  const where = new Map(); a3.pages.forEach((p, i) => p.slots.forEach(id => id && !where.has(id) && where.set(id, i)));
+  const L = a3List(), ids = sections.flatMap(s => s.files).filter(id => imgs.has(id));
+  $('a3PoolInfo').textContent = `${ids.length} ảnh · đã dùng ${[...where.keys()].length}`;
+  $('a3Pool').innerHTML = ids.map(id => { const im = imgs.get(id), w = where.get(id); return `<figure class="a3im${w == null ? ' free' : ''}" draggable="true" data-iid="${id}"><img alt="${esc(im.name)}" src="${im.url || ''}"><figcaption>${w == null ? 'chưa dùng' : '✓ trang ' + (L.first + w + 1)}</figcaption></figure>`; }).join('') || '<span class="empty">Chưa có ảnh.</span>';
+}
+function renderA3() { if (!$('a3').hidden) { renderA3Side(); renderA3Pages(); drawA3(); renderA3Pool(); $('a3Pdf').disabled = !a3.pages.length; } }
+function a3Touch() { a3.touched = true; renderA3(); scheduleAuto(); }
+function a3Place(i, id) {
+  const p = a3.pages[a3.sel]; if (!p || i < 0 || i >= LAYOUTS[p.layout].n) return;
+  push();
+  const from = p.slots.indexOf(id);
+  if (from >= 0) { p.slots[from] = p.slots[i] || null; }
+  else for (const q of a3.pages) { const j = q.slots.indexOf(id); if (j >= 0 && q !== p) q.slots[j] = null; }
+  p.slots[i] = id; a3.slot = -1; a3Touch();
+}
+$('a3Layouts').onclick = e => {
+  const b = e.target.closest('[data-lay]'), p = a3.pages[a3.sel]; if (!b || !p) return;
+  push(); p.layout = b.dataset.lay; const n = LAYOUTS[p.layout].n;
+  p.slots = p.slots.filter(Boolean); while (p.slots.length < n) p.slots.push(null);
+  p.slots = p.slots.slice(0, n); a3Touch();
+};
+$('a3List').onclick = e => { const b = e.target.closest('[data-pg]'); if (!b) return; a3.sel = +b.dataset.pg; a3.slot = -1; renderA3(); };
+$('a3Ov').addEventListener('click', e => {
+  const x = e.target.closest('[data-a3x]'); if (x) { push(); a3.pages[a3.sel].slots[+x.dataset.a3x] = null; a3Touch(); return; }
+  const s = e.target.closest('[data-a3slot]'); if (!s) return;
+  a3.slot = a3.slot === +s.dataset.a3slot ? -1 : +s.dataset.a3slot; drawA3();
+  flash('a3Msg', a3.slot >= 0 ? 'Bấm một ảnh trong kho để đặt vào ô này.' : '', '');
+});
+$('a3Pool').addEventListener('click', e => { const f = e.target.closest('[data-iid]'); if (!f) return; if (a3.slot < 0) { flash('a3Msg', 'Bấm một ô trên trang trước, hoặc kéo ảnh thả vào ô.', ''); return; } a3Place(a3.slot, f.dataset.iid); flash('a3Msg', '', ''); });
+let a3Drag = null;
+document.addEventListener('dragstart', e => { const f = e.target.closest?.('#a3Pool [data-iid]'); if (f) { a3Drag = { iid: f.dataset.iid }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', f.dataset.iid); return; }
+  const pg = e.target.closest?.('#a3List [data-pg]'); if (pg) { a3Drag = { pg: +pg.dataset.pg }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'pg'); } });
+$('a3Ov').addEventListener('dragstart', e => { const s = e.target.closest('[data-a3slot]'); const id = s && a3.pages[a3.sel].slots[+s.dataset.a3slot]; if (id) { a3Drag = { iid: id }; e.dataTransfer.setData('text/plain', id); } });
+$('a3Ov').addEventListener('dragover', e => { if (!a3Drag?.iid) return; e.preventDefault(); document.querySelectorAll('.a3slot.over').forEach(x => x.classList.remove('over')); e.target.closest('[data-a3slot]')?.classList.add('over'); });
+$('a3Ov').addEventListener('dragleave', e => e.target.closest?.('[data-a3slot]')?.classList.remove('over'));
+$('a3Ov').addEventListener('drop', e => { const s = e.target.closest('[data-a3slot]'); if (!s || !a3Drag?.iid) return; e.preventDefault(); a3Place(+s.dataset.a3slot, a3Drag.iid); a3Drag = null; });
+$('a3List').addEventListener('dragover', e => { if (a3Drag?.pg != null) e.preventDefault(); });
+$('a3List').addEventListener('drop', e => { const t = e.target.closest('[data-pg]'); if (!t || a3Drag?.pg == null) return; e.preventDefault(); push(); const from = a3Drag.pg, to = +t.dataset.pg; const [m] = a3.pages.splice(from, 1); a3.pages.splice(to, 0, m); a3.sel = to; a3Drag = null; a3Touch(); });
+document.addEventListener('dragend', () => { a3Drag = null; document.querySelectorAll('.a3slot.over').forEach(x => x.classList.remove('over')); });
+$('a3Auto').onclick = () => { push(); a3Auto(); renderA3(); scheduleAuto(); flash('a3Msg', `Đã dàn lại ${a3.pages.length} trang theo ảnh của từng phòng.`, 'ok'); };
+$('a3Add').onclick = () => { $('a3New').hidden = !$('a3New').hidden; renderA3New(1); };
+let a3NewN = 1;
+function renderA3New(n) {
+  a3NewN = n;
+  $('a3NewN').querySelectorAll('[data-n]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n));
+  $('a3NewL').innerHTML = Object.entries(LAYOUTS).filter(([, L]) => L.n === n).map(([k, L]) => `<button class="lay" data-newlay="${k}" title="${esc(L.name)}">${layoutIcon(k)}<span>${esc(L.name)}</span></button>`).join('');
+}
+$('a3NewN').onclick = e => { const b = e.target.closest('[data-n]'); if (b) renderA3New(+b.dataset.n); };
+$('a3NewL').onclick = e => {
+  const b = e.target.closest('[data-newlay]'); if (!b) return;
+  push(); const cur = a3.pages[a3.sel];
+  const p = { id: uid(), sid: cur ? (a3Sec(cur)?.id || cur.sid) : sections[0]?.id, layout: b.dataset.newlay, slots: Array(LAYOUTS[b.dataset.newlay].n).fill(null) };
+  a3.pages.splice(a3.pages.length ? a3.sel + 1 : 0, 0, p); a3.sel = a3.pages.length === 1 ? 0 : a3.sel + 1; a3.slot = 0;
+  $('a3New').hidden = true; a3Touch(); flash('a3Msg', 'Đã thêm trang. Kéo ảnh từ kho vào các ô.', 'ok');
+};
+let a3DelArm = 0;
+$('a3Del').onclick = () => {
+  if (!a3.pages.length) return;
+  if (!a3DelArm) { a3DelArm = setTimeout(() => { a3DelArm = 0; $('a3Del').textContent = 'Xoá trang'; }, 4000); $('a3Del').textContent = 'Bấm lần nữa để xoá'; return; }
+  clearTimeout(a3DelArm); a3DelArm = 0; $('a3Del').textContent = 'Xoá trang';
+  push(); a3.pages.splice(a3.sel, 1); a3.sel = Math.max(0, Math.min(a3.sel, a3.pages.length - 1)); a3Touch();
+};
+$('a3Border').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; a3.border = b.dataset.b; a3Touch(); };
+$('a3Mm').oninput = () => { if (a3.border !== 'bleed') { a3.mm[a3.border] = +$('a3Mm').value; $('a3MmOut').textContent = a3.mm[a3.border] + ' mm'; clearTimeout(a3Mm.t); a3Mm.t = setTimeout(() => { renderA3Pages(); drawA3(); scheduleAuto(); }, 120); } };
+const a3Mm = {};
+$('a3Gap').oninput = () => { a3.gap = +$('a3Gap').value; $('a3GapOut').textContent = a3.gap + ' mm'; clearTimeout(a3Mm.g); a3Mm.g = setTimeout(() => { renderA3Pages(); drawA3(); scheduleAuto(); }, 120); };
+for (const k of ['cover', 'toc', 'contact', 'cap']) $('a3' + k[0].toUpperCase() + k.slice(1)).onchange = e => { a3[k] = e.target.checked; renderA3(); scheduleAuto(); };
+$('a3Dpi').onchange = () => { a3.dpi = +$('a3Dpi').value; scheduleAuto(); };
+$('a3All').onclick = () => { const L = a3List(); if (!L.out.length) return; pages = L.out.map(q => ({ ...q, a3L: L })); $('modal').classList.add('open'); $('mRange').max = pages.length; $('mTitle').textContent = 'Xem toàn bộ bản in A3'; goPage(0); $('mNext').focus(); };
+async function exportA3() {
+  if (exporting) return; const L = a3List(); if (!a3.pages.length) return;
+  exporting = true; $('a3Pdf').disabled = true; $('a3Bar').hidden = false;
+  const bar = $('a3Bar').firstElementChild, Wpx = Math.round(A3MM.w / 25.4 * a3.dpi), out = [];
+  try {
+    clearBmpCache();
+    for (let i = 0; i < L.out.length; i++) {
+      const q = L.out[i];
+      flash('a3Msg', `Đang dựng trang ${i + 1} / ${L.out.length}`, '');
+      const c = await renderA3Any(q, L, Wpx);
+      out.push({ blob: await toJpeg(c, .88), w: c.width, h: c.height, links: c.links, pw: 1190.55, ph: 841.89 }); c.width = 0;
+      bar.style.width = ((i + 1) / L.out.length * 100) + '%';
+      await new Promise(r => setTimeout(r, 0));
+    }
+    clearBmpCache();
+    const proj = v$('project'), pdf = buildPdf(out, (proj || folderName || 'Ban in A3').toUpperCase());
+    const name = `${fileSafe(proj.toUpperCase()) || fileSafe(folderName) || 'DU AN'}_Ban in A3.pdf`, mb = (pdf.size / 1e6).toFixed(1);
+    flash('a3Msg', `Đã dựng ${out.length} trang A3, ${mb} MB. Đang mở hộp lưu file…`, 'ok');
+    if (await offer(pdf, name, 'a3Msg')) flash('a3Msg', `Đã lưu ${name}: ${out.length} trang A3 ngang, ${mb} MB.`, 'ok');
+  } catch (e) { console.error(e); flash('a3Msg', 'Lỗi khi xuất bản in A3: ' + e.message, 'bad'); }
+  exporting = false; $('a3Pdf').disabled = !a3.pages.length; setTimeout(() => { $('a3Bar').hidden = true; bar.style.width = 0; }, 1500);
+}
+$('a3Pdf').onclick = exportA3;
+window.__a3 = { a3, a3Auto, renderA3Page, exportA3, LAYOUTS };
+
+/* ---- chọn chế độ: hồ sơ PDF / bản in A3 ---- */
+function setTab(t) {
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
+  $('pdfWork').hidden = t !== 'pdf'; $('a3').hidden = t !== 'a3';
+  if (t === 'a3') { a3Sync(); renderA3(); }
+  try { localStorage.setItem('xpress.tab', t); } catch (e) {}
+}
+$('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); };
+$('home').onclick = e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  const g = b.dataset.go;
+  if (g === 'proj') { $('projPanel').scrollIntoView({ behavior: 'smooth' }); return; }
+  setTab(g === 'a3' ? 'a3' : 'pdf');
+  if (g === 'fb') { opt.format = 'land'; renderOptions(); schedulePreview(0); }
+  if (!totalImgs()) $('fDir').click();
+};
+
+
 /* ============================ danh sách trang ============================ */
 function isFull() { return $('mode').value === 'full' && !!$('project').value.trim(); }
 function pageList(forceToc) {
   const full = isFull() || forceToc, out = [];
   if (full) { out.push({ type: 'cover' }); if ($('optToc').checked || forceToc) out.push({ type: 'toc' }); }
-  for (const s of sections) { if (!s.files.length) continue; if (full) out.push({ type: 'break', s }); for (const id of s.files) out.push({ type: 'img', id, s }); }
+  const multi = $('perPage').value === '3';
+  for (const s of sections) {
+    if (!s.files.length) continue; if (full) out.push({ type: 'break', s });
+    if (multi) for (const ids of multiChunks(s.files)) out.push(ids.length === 1 ? { type: 'img', id: ids[0], s } : { type: 'multi', ids, s });
+    else for (const id of s.files) out.push({ type: 'img', id, s });
+  }
   if ($('optContact').checked && out.length) out.push({ type: 'contact' });
   return out;
 }
 
+function multiChunks(ids) {
+  const n = ids.length, out = []; let i = 0;
+  while (i < n) { const left = n - i, take = left === 4 ? 2 : Math.min(3, left); out.push(ids.slice(i, i + take)); i += take; }
+  return out;
+}
+function multiRows(ids) {
+  const ar = id => { const im = imgs.get(id); return im && im.w ? im.w / im.h : 1.5; };
+  if (ids.length === 2) return ar(ids[0]) < 1 && ar(ids[1]) < 1 ? [ids] : [[ids[0]], [ids[1]]];
+  return ar(ids[0]) < 1 ? [ids] : [[ids[0]], ids.slice(1)];
+}
+async function multiPage(ids, Wp, k = 1) {
+  const gap = Math.round(16 * Wp / 2048), ar = id => { const im = imgs.get(id); return im && im.w ? im.w / im.h : 1.5; };
+  const rows = multiRows(ids).map(r => ({ r, h: (Wp - gap * (r.length - 1)) / r.reduce((a, id) => a + ar(id), 0) }));
+  const H = Math.round(rows.reduce((a, x) => a + x.h, 0) + gap * (rows.length - 1));
+  const c = document.createElement('canvas'); c.width = Math.round(Wp * k); c.height = Math.round(H * k);
+  const x = c.getContext('2d'); x.scale(k, k); x.fillStyle = '#fff'; x.fillRect(0, 0, Wp, H); x.imageSmoothingQuality = 'high';
+  let y = 0;
+  for (const row of rows) {
+    let xx = 0;
+    for (const id of row.r) {
+      const w = row.h * ar(id), b = await getBmp(id, Math.min(4096, w * k * 1.05));
+      if (b) x.drawImage(b, xx, y, w, row.h);
+      const wm = wmSettings(); if (wm) { x.save(); x.beginPath(); x.rect(xx, y, w, row.h); x.clip(); x.translate(xx, y); drawWatermark(x, w, row.h, wm); x.restore(); }
+      xx += w + gap;
+    }
+    y += row.h + gap;
+  }
+  return c;
+}
 /* ============================ xem toàn bộ file ============================ */
 let pages = [], curPage = 0, pageUrls = new Map(), mRun = 0;
 $('bAll').onclick = () => {
+  if (!$('a3').hidden) return $('a3All').click();
   pages = pageList(); if (!pages.length) return;
   $('modal').classList.add('open'); $('mRange').max = pages.length;
   $('mTitle').textContent = isFull() ? 'Xem toàn bộ file' : 'Xem toàn bộ file (ghép cơ bản: chưa có tên dự án nên không có bìa và trang ngắt)';
@@ -4050,16 +4459,18 @@ $('mClose').onclick = closeModal;
 $('mPrev').onclick = () => goPage(curPage - 1);
 $('mNext').onclick = () => goPage(curPage + 1);
 $('mRange').oninput = () => goPage(+$('mRange').value - 1);
-$('mPdf').onclick = () => { closeModal(); exportPdf(); };
+$('mPdf').onclick = () => { const isA3 = pages[0]?.a3L; closeModal(); isA3 ? exportA3() : exportPdf(); };
 async function goPage(i) {
   if (!pages.length) return;
   curPage = Math.max(0, Math.min(pages.length - 1, i)); $('mRange').value = curPage + 1;
   const p = pages[curPage], run = ++mRun;
-  const lab = p.type === 'cover' ? 'Trang bìa' : p.type === 'toc' ? 'Mục lục' : p.type === 'contact' ? 'Trang liên hệ' : p.type === 'break' ? `Trang ngắt · ${p.s.vi}` : `${p.s.vi} · ${imgs.get(p.id).name}`;
+  const lab = p.type === 'cover' ? 'Trang bìa' : p.type === 'toc' ? 'Mục lục' : p.type === 'contact' ? 'Trang liên hệ' : p.type === 'break' ? `Trang ngắt · ${p.s.vi}` : p.type === 'a3' ? `${a3Sec(p.p)?.vi || 'Trang trống'} · ${LAYOUTS[p.p.layout].name}` : p.type === 'multi' ? `${p.s.vi} · ${p.ids.length} ảnh` : `${p.s.vi} · ${imgs.get(p.id).name}`;
   $('mLabel').textContent = `Trang ${curPage + 1} / ${pages.length} · ${lab}`;
   $('mPrev').disabled = curPage === 0; $('mNext').disabled = curPage === pages.length - 1;
   let el;
-  if (p.type === 'img' && wmSettings()) el = await imagePreview(p.id);
+  if (p.a3L) el = await renderA3Any(p, { out: pages, first: p.a3L.first }, 1600);
+  else if (p.type === 'multi') el = await multiPage(p.ids, W0, .5);
+  else if (p.type === 'img' && wmSettings()) el = await imagePreview(p.id);
   else if (p.type === 'img') {
     if (!pageUrls.has(p.id)) pageUrls.set(p.id, URL.createObjectURL(imgs.get(p.id).file));
     el = new Image(); el.alt = lab; el.src = pageUrls.get(p.id);
@@ -4079,8 +4490,8 @@ function buildPdf(pgs, title) {
   obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
   obj(2, `<< /Type /Pages /Kids [${pgs.map((_, i) => `${3 + 3 * i} 0 R`).join(' ')}] /Count ${n} >>`);
   pgs.forEach((p, i) => {
-    const pi = 3 + 3 * i, pw = +(p.w * .75).toFixed(2), ph = +(p.h * .75).toFixed(2);
-    const an = (p.links || []).filter(l => l.page >= 0 && l.page < n).map(l => `<< /Type /Annot /Subtype /Link /Rect [${(l.x * .75).toFixed(2)} ${((p.h - l.y - l.h) * .75).toFixed(2)} ${((l.x + l.w) * .75).toFixed(2)} ${((p.h - l.y) * .75).toFixed(2)}] /Border [0 0 0] /Dest [${3 + 3 * l.page} 0 R /Fit] >>`).join(' ');
+    const pi = 3 + 3 * i, sc = p.pw ? p.pw / p.w : .75, pw = +(p.w * sc).toFixed(2), ph = +(p.h * sc).toFixed(2);
+    const an = (p.links || []).filter(l => l.page >= 0 && l.page < n).map(l => `<< /Type /Annot /Subtype /Link /Rect [${(l.x * sc).toFixed(2)} ${((p.h - l.y - l.h) * sc).toFixed(2)} ${((l.x + l.w) * sc).toFixed(2)} ${((p.h - l.y) * sc).toFixed(2)}] /Border [0 0 0] /Dest [${3 + 3 * l.page} 0 R /Fit] >>`).join(' ');
     obj(pi, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 ${pi + 2} 0 R >> >> /Contents ${pi + 1} 0 R${an ? ` /Annots [${an}]` : ''} >>`);
     const cs = `q\n${pw} 0 0 ${ph} 0 0 cm\n/Im0 Do\nQ\n`;
     obj(pi + 1, `<< /Length ${cs.length} >>\nstream\n${cs}endstream`);
@@ -4144,6 +4555,7 @@ async function exportPdf() {
         else if (p.type === 'toc') await pushC(await renderToc(k, list), 'mục lục');
         else if (p.type === 'contact') await pushC(await renderContact(k), 'trang liên hệ');
         else if (p.type === 'break') await pushC(await renderBreak(p.s, k), p.s.vi);
+        else if (p.type === 'multi') await pushC(await multiPage(p.ids, Wp), p.s.vi);
         else { out.push(await imagePage(p.id, Wp, q, wm)); step(imgs.get(p.id).name); }
         if (done % 4 === 0) await new Promise(r => setTimeout(r, 0));
       }
@@ -4252,8 +4664,9 @@ checkLicenseOnStart().then(refreshRevoked);
 setInterval(refreshRevoked, 3 * 3600 * 1000);
 addEventListener('online', refreshRevoked);
 /* ============================ phiên bản & cập nhật ============================ */
-const APP_VERSION = '1.8.2';
+const APP_VERSION = '1.9.0';
 const CHANGELOG = [
+  { v: '1.9.0', d: '29/12/2026', items: ['Bản in A3 ngang: tự dàn trang theo phòng, 8 bố cục, kéo thả ảnh, thêm hoặc xoá trang, bìa và mục lục A3', 'Chọn viền: tràn viền, viền mỏng, viền rộng, chỉnh độ rộng viền và khe giữa ảnh', 'Hồ sơ PDF gộp 2 đến 3 ảnh mỗi trang, giữ nguyên khung ảnh', 'Giao diện gọn hơn: màn hình chọn công việc, các mục cài đặt gập lại được'] },
   { v: '1.8.2', d: '29/12/2026', items: ['Thu hồi mã kích hoạt: mã bị thu hồi sẽ khoá app khi máy có mạng'] },
   { v: '1.8.1', d: '29/12/2026', items: ['Thêm bộ cài nhẹ khoảng 1 MB, khi cài tự tải phần còn lại'] },
   { v: '1.8.0', d: '29/12/2026', items: ['Nhúng sẵn 5 font có tiếng Việt, chữ luôn đúng kể cả khi không có mạng', 'Bộ mẫu thương hiệu: lưu kiểu bìa, tone, font, logo, liên hệ để dùng lại, xuất ra file để chuyển máy'] },
