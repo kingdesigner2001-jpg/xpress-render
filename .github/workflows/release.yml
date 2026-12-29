@@ -21,3 +21,13 @@ jobs:
       - run: npx electron-builder --win nsis --x64 --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build bộ cài nhẹ (tải phần còn lại khi cài)
+        run: npx electron-builder --win nsis-web --x64 --publish never
+      - name: Đưa bộ cài nhẹ lên release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          ls -la dist/nsis-web
+          gh release upload "v$VER" dist/nsis-web/*.exe dist/nsis-web/*.7z --clobber

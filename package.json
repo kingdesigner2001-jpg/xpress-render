@@ -1,7 +1,7 @@
 {
   "name": "xpress-render",
   "productName": "Xpress Render",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "Ghép ảnh render nội thất thành hồ sơ PDF trình bày",
   "main": "main.js",
   "author": "Xpress Design",
@@ -51,6 +51,15 @@
         "repo": "xpress-render",
         "releaseType": "release"
       }
-    ]
+    ],
+    "nsisWeb": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Xpress Render",
+      "artifactName": "Xpress-Render-Cai-Nhanh-${version}.${ext}"
+    }
   }
 }
