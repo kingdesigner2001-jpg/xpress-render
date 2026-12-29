@@ -4065,7 +4065,7 @@ $('bJpg').onclick = async () => {
 /* ============================ phiên bản & cập nhật ============================ */
 const APP_VERSION = '1.6.0';
 const CHANGELOG = [
-  { v: '1.6.0', d: '29/12/2026', items: ['Chạy được bằng link GitHub, gửi người khác mở trên Chrome hoặc Edge', 'Bản web tự cập nhật và cài được như app từ Chrome hoặc Edge'] },
+  { v: '1.6.0', d: '29/12/2026', items: ['App Windows cài bằng file .exe, tự kiểm tra và cài bản mới qua GitHub', 'Nút Kiểm tra cập nhật trong mục Cập nhật'] },
   { v: '1.5.1', d: '29/12/2026', items: ['Mở được bằng file HTML trên Chrome hoặc Edge, để gửi cho người không dùng Claude'] },
   { v: '1.5.0', d: '29/12/2026', items: ['Cài được thành app Windows có icon và cửa sổ riêng', 'Thêm mục Cập nhật: xem phiên bản, nhật ký thay đổi, báo khi có bản mới'] },
   { v: '1.4.0', d: '29/12/2026', items: ['Chọn file nét để in hoặc file nhẹ dưới 25 MB để gửi Zalo', 'Logo chìm trên từng ảnh, tự đổi sáng tối theo nền', 'Trang mục lục, bấm tên phòng để nhảy tới trang', 'Trang liên hệ cuối file có mã QR', 'Nhớ bố cục khi thả lại thư mục ảnh cũ', 'Lưu dự án trong app kèm ảnh, tải file dự án .zip để chuyển máy'] },
@@ -4075,7 +4075,16 @@ const CHANGELOG = [
   { v: '1.0.0', d: '28/12/2026', items: ['Ghép ảnh render thành PDF: tự nhóm theo tầng và không gian, bìa, trang ngắt'] },
 ];
 const VKEY = 'xpress.seenVersion';
-const isWeb = !window.claude && location.protocol === 'https:';
+const XD = window.xpressDesktop || null; // app Windows (Electron)
+const isWeb = !window.claude && !XD && location.protocol === 'https:';
+let updState = null;
+const UPD_TEXT = { checking: 'Đang kiểm tra bản mới…', none: 'Anh đang dùng bản mới nhất.', available: 'Có bản mới, đang tải về…', downloading: 'Đang tải bản mới…', ready: 'Bản mới đã tải xong. Khởi động lại app để cập nhật.', error: 'Chưa kiểm tra được bản mới. Anh thử lại sau nhé.', dev: 'Bản chạy thử, không kiểm tra cập nhật.' };
+function updLine() { if (!updState) return ''; const t = UPD_TEXT[updState.state] || ''; return updState.state === 'downloading' && updState.percent != null ? `Đang tải bản mới: ${updState.percent}%` : (updState.version && /available|ready/.test(updState.state) ? t.replace('bản mới', 'bản ' + updState.version) : t); }
+if (XD) XD.onUpdate(st => {
+  updState = st;
+  if ($('upd').classList.contains('open')) renderUpdate();
+  if (st.state === 'ready') showToast(`<span>Xpress Render bản ${esc(st.version || '')} đã tải xong.</span>`, [['Khởi động lại để cập nhật', () => XD.installUpdate(), true], ['Để sau', null]]);
+});
 let webPrompt = null;
 if (isWeb) {
   const ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = 'manifest.webmanifest'; document.head.appendChild(ml);
@@ -4089,12 +4098,14 @@ function seenVersion() { try { return localStorage.getItem(VKEY); } catch (e) { 
 function markSeen() { try { localStorage.setItem(VKEY, APP_VERSION); } catch (e) {} $('updBadge').hidden = true; }
 function renderUpdate() {
   $('updTitle').textContent = 'Cập nhật · bản ' + APP_VERSION;
-  $('updNow').textContent = isWeb ? 'Anh đang dùng bản web. App tự cập nhật: khi có bản mới, chỉ cần tải lại trang (F5) hoặc mở lại app. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
+  $('updNow').textContent = XD ? 'Anh đang dùng app Windows. Mỗi lần mở, app tự kiểm tra bản mới trên GitHub, tải ngầm và cài khi anh tắt app. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
+    : isWeb ? 'Anh đang dùng bản web. App tự cập nhật: khi có bản mới, chỉ cần tải lại trang (F5) hoặc mở lại app. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
     : !window.claude ? 'Anh đang mở bản file HTML. Bản này không tự cập nhật: khi có bản mới, anh mở file mới thay file cũ. Nên để file ở một chỗ cố định để dự án đã lưu vẫn còn.'
     : desk?.fs || desk?.window ? 'Anh đang dùng app đã cài. App tự lên bản mới mỗi lần em sửa: anh chỉ cần đóng rồi mở lại. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
     : 'App tự lên bản mới mỗi lần em sửa, không cần cài lại. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.';
   const box = $('updInstall');
-  if (installState === 'available') box.innerHTML = '<button class="pri" id="updDoInstall">Cài thành app Windows</button><p class="hint">App sẽ có icon trên màn hình và thanh Start, mở trong cửa sổ riêng.</p>';
+  if (XD) box.innerHTML = `<div class="tools"><button class="pri" id="updCheck">Kiểm tra cập nhật</button>${updState?.state === 'ready' ? '<button id="updRestart">Khởi động lại để cập nhật</button>' : ''}</div><p class="hint" id="updStateLine">${esc(updLine())}</p>`;
+  else if (installState === 'available') box.innerHTML = '<button class="pri" id="updDoInstall">Cài thành app Windows</button><p class="hint">App sẽ có icon trên màn hình và thanh Start, mở trong cửa sổ riêng.</p>';
   else if (installState === 'installed') box.innerHTML = '<p class="hint">Máy này đã cài app.</p>' + (desk?.install?.open ? '<button id="updOpen">Mở app đã cài</button>' : '');
   else if (isWeb && webPrompt) box.innerHTML = '<button class="pri" id="updWebInstall">Cài thành app</button><p class="hint">App sẽ có icon trên màn hình và menu Start, mở trong cửa sổ riêng.</p>';
   else if (isWeb) box.innerHTML = '<p class="hint">Cài như app: trên Chrome hoặc Edge, bấm biểu tượng cài đặt ở cuối thanh địa chỉ, hoặc mở menu ⋯ rồi chọn Ứng dụng › Cài đặt trang này làm ứng dụng.</p>';
@@ -4103,6 +4114,8 @@ function renderUpdate() {
   else box.innerHTML = '';
   $('updDoInstall') && ($('updDoInstall').onclick = doInstall);
   $('updWebInstall') && ($('updWebInstall').onclick = webInstall);
+  $('updCheck') && ($('updCheck').onclick = async () => { updState = { state: 'checking' }; renderUpdate(); const r = await XD.checkUpdates().catch(e => ({ state: 'error' })); if (r && r.state !== 'checking') { updState = r; renderUpdate(); } });
+  $('updRestart') && ($('updRestart').onclick = () => XD.installUpdate());
   $('updOpen') && ($('updOpen').onclick = () => desk.install.open().catch(() => {}));
   $('updLog').innerHTML = CHANGELOG.map(c => `<div class="ver"><h3>Bản ${esc(c.v)}<small>${esc(c.d)}${c.v === APP_VERSION ? ' · đang dùng' : ''}</small></h3><ul>${c.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
 }

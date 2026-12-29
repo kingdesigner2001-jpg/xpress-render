@@ -1,0 +1,42 @@
+{
+  "name": "xpress-render",
+  "productName": "Xpress Render",
+  "version": "1.6.0",
+  "description": "Ghép ảnh render nội thất thành hồ sơ PDF trình bày",
+  "main": "main.js",
+  "author": "Xpress Design",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "6.3.9"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.xpressdesign.xpressrender",
+    "productName": "Xpress Render",
+    "files": ["index.html", "main.js", "preload.js", "icon-192.png", "icon-512.png", "manifest.webmanifest"],
+    "win": {
+      "target": "nsis",
+      "icon": "icon-512.png",
+      "artifactName": "Xpress-Render-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Xpress Render"
+    },
+    "publish": [
+      { "provider": "github", "owner": "kingdesigner2001-jpg", "repo": "xpress-render", "releaseType": "release" }
+    ]
+  }
+}

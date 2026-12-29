@@ -1,9 +1,17 @@
 # Xpress Render
 
-Ghép ảnh render nội thất thành một file PDF trình bày gửi khách: tự nhóm ảnh theo tầng và không gian, 9 kiểu bìa, trang ngắt từng phòng, mục lục, trang liên hệ có mã QR, logo chìm, bản nhẹ gửi Zalo và lưu dự án.
+App Windows ghép ảnh render nội thất thành một file PDF trình bày gửi khách: tự nhóm ảnh theo tầng và không gian, 9 kiểu bìa, trang ngắt từng phòng, mục lục, trang liên hệ có mã QR, logo chìm, bản nhẹ gửi Zalo và lưu dự án. Ảnh chỉ xử lý trên máy người dùng.
 
-- Mở app: trang GitHub Pages của kho này.
-- Ảnh chỉ xử lý trên máy người dùng, không tải lên đâu cả.
-- Cài như app: trên Chrome hoặc Edge, bấm biểu tượng cài đặt ở cuối thanh địa chỉ.
+## Cài đặt
 
-Mã chỉ có một file `index.html`, không cần build.
+Tải file `Xpress-Render-Setup-x.y.z.exe` ở mục **Releases** của kho này rồi chạy. Windows có thể hiện "Windows protected your PC" vì file chưa ký số: bấm **More info** rồi **Run anyway**.
+
+## Cập nhật
+
+App tự kiểm tra bản mới mỗi lần mở, tải ngầm và cài khi tắt app. Trong app có nút Kiểm tra cập nhật ở mục Cập nhật.
+
+## Ra bản mới
+
+1. Sửa `index.html`, tăng `APP_VERSION` và thêm dòng vào `CHANGELOG`.
+2. Tăng `version` trong `package.json` cho trùng.
+3. Đẩy tag `vX.Y.Z`: GitHub Actions tự build file cài và đăng lên Releases.
