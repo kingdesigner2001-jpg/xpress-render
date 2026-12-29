@@ -41,7 +41,7 @@ main{max-width:1500px;margin:0 auto;padding:18px 20px 40px}
 .pvhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border-radius:999px;padding:6px 13px;min-height:36px;font-size:13px}
-.gbr{flex-basis:100%;height:0}.glab{font-size:12px;color:var(--mut);align-self:center;margin:0 2px 0 6px}.glab:first-child{margin-left:0}
+.tonerow{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:12px;align-items:flex-start}.gbr{flex-basis:100%;height:0}.glab{font-size:12px;color:var(--mut);align-self:center;margin:0 2px 0 6px}.glab:first-child{margin-left:0}
 .chip[aria-pressed=true]{background:var(--gold);color:#16130e;border-color:var(--gold);font-weight:600}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
 .hint{font-size:13px;color:var(--mut);margin:6px 0 0}
@@ -125,6 +125,13 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
 .ver li{margin:3px 0}
 .steps{margin:8px 0 0;padding-left:20px}.steps li{margin:4px 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1a14;border:1px solid #5a4c35;border-radius:12px;padding:12px 14px;z-index:30;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:min(680px,94vw);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.lock{position:fixed;inset:0;background:#0e0e0e;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock[hidden]{display:none}
+.lpanel{background:var(--p);border:1px solid var(--ln);border-radius:14px;padding:24px;width:min(520px,100%)}
+.lpanel h1{color:var(--gold);margin-bottom:6px}
+.mid{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mid code{font-size:20px;letter-spacing:.12em;background:#0b0b0b;border:1px solid var(--ln);border-radius:8px;padding:6px 12px}
+#licIn{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
 .empty{color:var(--mut);font-size:14px;padding:10px 2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -160,6 +167,10 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
         <h2>Kiểu bìa</h2>
         <div class="chips" id="styleChips"></div>
         <p class="hint" id="styleHint"></p>
+        <div class="tonerow">
+          <div><h2>Tone</h2><div class="chips" id="toneChips"><button class="chip" data-tone="dark">Tối</button><button class="chip" data-tone="light">Sáng</button></div></div>
+          <div><h2>Màu nền</h2><div class="swatches" id="themes"></div></div>
+        </div>
       </div>
       <div>
         <h2>Ảnh bìa</h2>
@@ -198,8 +209,6 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
       <h2 style="margin-top:16px">Font, nền, logo</h2>
       <label for="font">Font tên dự án và tên không gian</label>
       <select id="font"></select>
-      <label>Màu nền</label>
-      <div class="swatches" id="themes"></div>
       <label>Logo</label>
       <div class="tools"><button id="bLogo">Chọn logo</button><button id="bLogoX" hidden>Bỏ logo</button></div>
       <p class="hint" id="logoInfo">PNG nền trong suốt là đẹp nhất. JPG nền trắng cũng được, app tự bỏ nền trắng.</p>
@@ -269,6 +278,21 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div class="lock" id="lock" hidden>
+  <div class="lpanel">
+    <h1>Xpress Render</h1>
+    <p id="lockLead">Đang kiểm tra mã kích hoạt…</p>
+    <div id="lockForm" hidden>
+      <label>Mã máy</label>
+      <div class="mid"><code id="midTxt"></code><button class="sm" id="midCopy">Chép mã máy</button></div>
+      <label for="licIn">Mã kích hoạt</label>
+      <textarea id="licIn" rows="3" spellcheck="false" autocomplete="off" placeholder="XR-....."></textarea>
+      <div class="tools" style="margin-top:10px"><button class="pri" id="licGo">Kích hoạt</button><button id="licCancel" hidden>Huỷ</button></div>
+      <div class="msg" id="licMsg"></div>
+      <p class="hint">Chưa có mã: gửi Mã máy ở trên cho người cung cấp app để được cấp mã.</p>
+    </div>
+  </div>
+</div>
 
 <footer>
   <span>Xpress Render · bản <b id="verFoot"></b></span>
@@ -2682,18 +2706,19 @@ const THEMES = {
   walnut: { name: 'Nâu trầm', bg: [40,31,25], ink: [242,235,225], acc: [206,170,118], mut: [168,152,136], ln: [92,76,64], dark: true, ov: [28,21,16,.76] },
   moss: { name: 'Xanh rêu', bg: [27,33,29], ink: [238,238,230], acc: [196,178,132], mut: [150,158,148], ln: [66,78,70], dark: true, ov: [18,23,20,.76] },
   beige: { name: 'Be sáng', bg: [228,222,216], ink: [74,64,56], acc: [122,106,94], mut: [118,110,102], ln: [255,255,255], dark: false, ov: [228,222,216,.80] },
+  stone: { name: 'Xám sáng', bg: [232,232,229], ink: [32,32,30], acc: [128,106,74], mut: [112,112,108], ln: [255,255,255], dark: false, ov: [232,232,229,.80] },
   ivory: { name: 'Trắng ngà', bg: [240,238,234], ink: [28,26,23], acc: [150,118,70], mut: [112,108,102], ln: [196,192,185], dark: false, ov: [240,238,234,.80] },
 };
 const STYLES = {
   classic: { name: 'Cổ điển', hint: '3 ảnh phía trên, dải nền bên dưới có tên dự án và thông tin.' },
   poster: { name: 'Poster', hint: 'Một ảnh tràn khổ (ô 1), tên dự án lớn ở góc dưới, hợp ảnh bìa Facebook.' },
   magazine: { name: 'Tạp chí', hint: 'Tên dự án như tên tạp chí ở trên, 3 ảnh xếp lưới, câu giới thiệu và điểm nhấn ở chân trang.' },
-  showcase: { name: 'Showcase tối', hint: 'Nền tối, 3 ảnh dựng như tranh trưng bày, ảnh giữa nổi bật.' },
+  showcase: { name: 'Showcase', hint: '3 ảnh dựng như tranh trưng bày, ảnh giữa nổi bật, nền trơn sang.' },
   grid: { name: 'Lưới kỹ thuật', hint: 'Nền lưới như bản vẽ, ảnh có đánh số và tên phòng, khung tên kiểu bản vẽ ở chân trang.' },
-  news: { name: 'Bìa báo', light: true, font: 'cormorant', hint: 'Tone sáng. Tên dự án serif rất lớn, ảnh ô 1 tan dần vào nền be, điểm nhấn và câu giới thiệu ở chân trang.' },
-  veil: { name: 'Nét trong mờ', light: true, font: 'josefin', hint: 'Tone sáng. Ảnh ô 1 làm nền mờ, lưới nét mảnh, khung ảnh ô 2 sắc nét ở giữa.' },
-  tiles: { name: 'Ô ghép', light: true, font: 'cormorant', hint: 'Tone sáng. Ảnh ô 1 cắt thành lưới ô có khe sáng, vài ô phủ mờ chứa chữ, tên dự án nghiêng.' },
-  expo: { name: 'Triển lãm', light: true, font: 'cormorant', hint: 'Tone sáng. Tên dự án in hoa đè lên ảnh dọc ô 1 (phần trên ảnh thành chữ trắng), 2 ảnh nhỏ ô 2 và ô 3.' },
+  news: { name: 'Bìa báo', light: true, font: 'cormorant', hint: 'Tên dự án serif rất lớn, ảnh ô 1 tan dần vào nền, điểm nhấn và câu giới thiệu ở chân trang.' },
+  veil: { name: 'Nét trong mờ', light: true, font: 'josefin', hint: 'Ảnh ô 1 làm nền mờ, lưới nét mảnh, khung ảnh ô 2 sắc nét ở giữa.' },
+  tiles: { name: 'Ô ghép', light: true, font: 'cormorant', hint: 'Ảnh ô 1 cắt thành lưới ô có khe sáng, vài ô phủ mờ chứa chữ, tên dự án nghiêng.' },
+  expo: { name: 'Triển lãm', light: true, font: 'cormorant', hint: 'Tên dự án in hoa đè lên ảnh dọc ô 1 (phần đè lên ảnh đổi màu), 2 ảnh nhỏ ô 2 và ô 3.' },
 };
 const FORMATS = { square: { name: 'Vuông 1:1', w: 2048, h: 2048 }, a3: { name: 'A3 ngang', w: 2048, h: 1448 }, land: { name: 'Facebook ngang', w: 2048, h: 1072 }, port: { name: 'Dọc 4:5', w: 1638, h: 2048 }, tall: { name: 'Facebook dọc 1:2', w: 1024, h: 2048 } };
 let fontTouched = false;
@@ -2857,7 +2882,7 @@ function mkCanvas(w, h, k) { const c = document.createElement('canvas'); c.width
 
 async function renderCover(k, fmt = opt.format) {
   const F = FORMATS[fmt], W = F.w, H = F.h, fam = opt.font;
-  const T = STYLES[opt.style].light && THEMES[opt.theme].dark ? THEMES.beige : THEMES[opt.theme];
+  const T = toneT();
   await Promise.all([ensureFont(fam), ensureFont('montserrat')]);
   const P = info();
   const used = opt.style === 'poster' ? 1 : 3;
@@ -3004,10 +3029,10 @@ function cMagazine({ W, H, ctx, T, fam, P, bm, s }) {
   if (Lg) drawLogo(ctx, Lg, W - m - Lg.w, by);
 }
 
-/* --- Showcase tối --- */
+/* --- Showcase --- */
 function cShowcase({ W, H, ctx, fam, P, bm, s }) {
   const base = THEMES[opt.theme];
-  const T = base.dark ? { ...base, bg: base.bg.map(v => Math.round(v * .55)) } : { ...THEMES.black, bg: [10, 10, 10] };
+  const T = base.dark ? { ...base, bg: base.bg.map(v => Math.round(v * .55)) } : base;
   ctx.fillStyle = rgb(T.bg); ctx.fillRect(0, 0, W, H);
   const rg = ctx.createRadialGradient(W / 2, H * .55, 0, W / 2, H * .55, Math.max(W, H) * .7);
   rg.addColorStop(0, rgb(T.ink, .07)); rg.addColorStop(1, rgb(T.ink, 0)); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
@@ -3027,7 +3052,7 @@ function cShowcase({ W, H, ctx, fam, P, bm, s }) {
   const ph = Math.max(H * .22, H - bottomH - y), gap = 34 * s, pw = (W - 2 * m - 2 * gap) / 3;
   for (let i = 0; i < 3; i++) {
     const big = i === 1, h = big ? ph : ph * .8, x = m + i * (pw + gap), yy = y + (ph - h) / 2;
-    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x + 10 * s, yy + 18 * s, pw, h);
+    ctx.fillStyle = T.dark ? 'rgba(0,0,0,.55)' : 'rgba(60,50,40,.16)'; ctx.fillRect(x + 10 * s, yy + 18 * s, pw, h);
     drawCoverImg(ctx, bm[i], x, yy, pw, h, T);
     ctx.strokeStyle = rgb(T.acc, big ? .9 : .45); ctx.lineWidth = 2 * s; ctx.strokeRect(x - 12 * s, yy - 12 * s, pw + 24 * s, h + 24 * s);
     if (P.labels[i]) { const ls = fit(ctx, P.labels[i], 'montserrat', 18 * s, 500, pw, 4 * s, 11 * s, 1);
@@ -3160,7 +3185,7 @@ function cVeil({ W, H, ctx, T, fam, P, bm, k }) {
   const ty = Pn.y + Pn.h * (full ? .12 : .1) - (tv.lines.length - 1) * tsz * .6;
   const by = ty + tsz * 1.12 + (tv.lines.length - 1) * tsz * 1.05, bh = full ? Pn.h * .5 : Pn.h * (wide ? .43 : .44);
   const rowY = by + bh + 16 * u, bottomY = Pn.y + Pn.h - pad * .9;
-  const lc = 'rgba(255,255,255,.7)', lw = Math.max(1, 1.4 * u);
+  const lc = T.dark ? rgb(T.ink, .28) : 'rgba(255,255,255,.7)', lw = Math.max(1, 1.4 * u);
   // nét lưới
   for (const x of [bx, bx + bw * .45, bx + bw].concat(full ? [Pn.x + pad * .9] : [])) vline(ctx, x, Pn.y, Pn.y + Pn.h, lc, lw);
   for (const y of [by, by + bh, bottomY - 46 * u]) hline(ctx, Pn.x, Pn.x + Pn.w, y, lc, lw);
@@ -3197,7 +3222,7 @@ function cTiles({ W, H, ctx, T, fam, P, bm }) {
   const cwS = jit.slice(0, cols), sum = cwS.reduce((a, b) => a + b, 0);
   const xs = [A.x]; cwS.forEach(c => xs.push(xs[xs.length - 1] + c / sum * A.w));
   const ys = [A.y]; for (let i = 1; i <= rows; i++) ys.push(A.y + A.h * i / rows);
-  const g = 5 * u, bg = rgb(WHITE, .92);
+  const g = 5 * u, bg = T.dark ? rgb(T.bg) : rgb(WHITE, .92);
   const cell = (c0, c1, r0, r1) => ({ x: xs[c0] + g / 2, y: ys[r0] + g / 2, w: xs[c1] - xs[c0] - g, h: ys[r1] - ys[r0] - g });
   const veil = c => { ctx.fillStyle = rgb(T.bg, .62); ctx.fillRect(c.x, c.y, c.w, c.h); };
   const tRow = 0, tC0 = wide ? 2 : port ? cols - 2 : cols - 3;
@@ -3240,7 +3265,7 @@ function cExpo({ W, H, ctx, T, fam, P, bm }) {
   const ty = port ? H * .012 : H * .04;
   const drawT = col => t.lines.forEach((ln, i) => text(ctx, ln, pad, ty + i * t.size, { fam, size: t.size, w: 400, fill: col, align: 'left' }));
   drawT(rgb(T.ink));
-  ctx.save(); ctx.beginPath(); ctx.rect(M.x, M.y, M.w, M.h); for (const s0 of S) ctx.rect(s0.x, s0.y, s0.w, s0.h); ctx.clip(); drawT(rgb(WHITE)); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(M.x, M.y, M.w, M.h); for (const s0 of S) ctx.rect(s0.x, s0.y, s0.w, s0.h); ctx.clip(); drawT(T.dark ? rgb(T.acc) : rgb(WHITE)); ctx.restore();
   // cột chữ
   const colW = (wide ? S[0].x - W * .012 : port ? M.x - W * .03 : M.x - W * .03) - pad;
   let y = wide ? H * .55 : port ? H * .32 : H * .5;
@@ -3287,7 +3312,7 @@ async function renderBreak(sec, k) {
 }
 
 /* ============================ tone chung, mục lục, liên hệ, logo chìm ============================ */
-function toneT() { return STYLES[opt.style].light && THEMES[opt.theme].dark ? THEMES.beige : THEMES[opt.theme]; }
+function toneT() { return THEMES[opt.theme]; }
 const v$ = id => $(id).value.trim();
 async function renderToc(k, list) {
   const F = FORMATS[opt.format], W = F.w, H = F.h, T = toneT(), fam = opt.font, P = info();
@@ -3610,7 +3635,6 @@ function chips(el, map, key, onPick) {
   let lastLight = null;
   el.innerHTML = Object.entries(map).map(([k, v]) => {
     let pre = '';
-    if (key === 'style' && !!v.light !== lastLight) { lastLight = !!v.light; pre = (v.light ? '<span class="gbr"></span>' : '') + `<span class="glab">${v.light ? 'Tone sáng' : 'Tone tối'}</span>`; }
     return pre + `<button class="chip" data-k="${k}" aria-pressed="${opt[key] === k}">${esc(v.name)}</button>`;
   }).join('');
   el.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; opt[key] = b.dataset.k; chips(el, map, key, onPick); onPick?.(); saveProfile(); };
@@ -3627,7 +3651,9 @@ function renderOptions() {
   renderThemes(); styleHint();
 }
 function renderThemes() {
-  $('themes').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button class="sw" data-k="${k}" title="${esc(t.name)}" aria-label="Nền ${esc(t.name)}" aria-pressed="${opt.theme === k}" style="background:${rgb(t.bg)}"><i style="background:${rgb(t.acc)}"></i></button>`).join('');
+  const dark = THEMES[opt.theme].dark;
+  document.querySelectorAll('#toneChips [data-tone]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.tone === 'dark') === dark)));
+  $('themes').innerHTML = Object.entries(THEMES).filter(([k, t]) => t.dark === dark).map(([k, t]) => `<button class="sw" data-k="${k}" title="${esc(t.name)}" aria-label="Nền ${esc(t.name)}" aria-pressed="${opt.theme === k}" style="background:${rgb(t.bg)}"><i style="background:${rgb(t.acc)}"></i></button>`).join('');
 }
 function styleHint() { $('styleHint').textContent = STYLES[opt.style].hint; }
 
@@ -3886,6 +3912,7 @@ $('bClear').onclick = () => {
 };
 for (const id of ['project', 'ptype', 'address', 'investor', 'design_by', 'date', 'tagline', 'highlights', 'subtitle']) $(id).addEventListener('input', () => { schedulePreview(250); scheduleAuto(); if (id === 'design_by' || id === 'subtitle') saveProfile(); });
 $('font').onchange = () => { fontTouched = true; opt.font = $('font').value; saveProfile(); schedulePreview(0); };
+$('toneChips').onclick = e => { const b = e.target.closest('[data-tone]'); if (!b) return; const want = b.dataset.tone === 'dark'; if (THEMES[opt.theme].dark !== want) { opt.theme = want ? 'black' : 'beige'; renderThemes(); saveProfile(); schedulePreview(0); } };
 $('themes').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; opt.theme = b.dataset.k; renderThemes(); saveProfile(); schedulePreview(0); };
 $('logoScale').oninput = () => { opt.logoScale = +$('logoScale').value; $('logoOut').textContent = opt.logoScale + '%'; schedulePreview(80); };
 $('logoScale').onchange = saveProfile;
@@ -4062,9 +4089,65 @@ $('bJpg').onclick = async () => {
   } catch (e) { flash('jpgMsg', 'Lỗi: ' + e.message, 'bad'); }
 };
 
+
+/* ============================ mã kích hoạt ============================ */
+const LIC_PUB = {"kty":"EC","crv":"P-256","x":"D4i03h4in8JCqUawVPO_f8yYhZvPxKcc8jQk_8b1G30","y":"R5X4a0NaEsOJcj7rXMGCqYbTqYcf4_3XA4MHgDntoBM"};
+const LIC_KEY = 'xpress.license', MID_KEY = 'xpress.machine';
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function b32(bytes) { let bits = 0, val = 0, out = ''; for (const x of bytes) { val = ((val << 8) | x) & 0xffffff; bits += 8; while (bits >= 5) { out += B32[(val >>> (bits - 5)) & 31]; bits -= 5; } } if (bits > 0) out += B32[(val << (5 - bits)) & 31]; return out; }
+function unb32(str) { const t = str.toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, ''); let bits = 0, val = 0; const out = []; for (const ch of t) { const v = B32.indexOf(ch); if (v < 0) return null; val = ((val << 5) | v) & 0xffffff; bits += 5; if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; } } return new Uint8Array(out); }
+function machineId() {
+  try { let m = localStorage.getItem(MID_KEY); if (!m) { m = b32(crypto.getRandomValues(new Uint8Array(5))); localStorage.setItem(MID_KEY, m); } return m; } catch (e) { return ''; }
+}
+const fmtMid = m => m ? m.slice(0, 4) + '-' + m.slice(4) : 'không lưu được';
+const todayLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fmtDateVN = s => s ? s.split('-').reverse().join('/') : '';
+async function verifyLicense(code) {
+  const bad = { ok: false, why: 'Mã kích hoạt không đúng. Anh kiểm tra lại đã chép đủ chưa.' };
+  try {
+    const raw = unb32((code || '').trim().replace(/^XR-?/i, ''));
+    if (!raw || raw.length < 66) return bad;
+    const n = raw[0]; if (raw.length !== 1 + n + 64) return bad;
+    const payload = raw.slice(1, 1 + n), sig = raw.slice(1 + n);
+    const key = await crypto.subtle.importKey('jwk', LIC_PUB, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, sig, payload)) return bad;
+    const [ver, name, exp, mid] = new TextDecoder().decode(payload).split('|');
+    if (ver !== '1') return bad;
+    if (mid && mid !== machineId()) return { ok: false, why: 'Mã này được cấp cho máy khác. Anh gửi Mã máy ở trên để được cấp mã mới.' };
+    if (exp && todayLocal() > exp) return { ok: false, why: `Mã đã hết hạn ngày ${fmtDateVN(exp)}. Anh liên hệ người cung cấp app để gia hạn.` };
+    return { ok: true, name, exp, mid };
+  } catch (e) { return { ok: false, why: 'Máy này chưa kiểm tra được mã (' + (e?.message || e) + ').' }; }
+}
+let license = null;
+const needLicense = !window.claude;
+function showLockForm(lead, canCancel) {
+  $('lock').hidden = false; $('lockLead').textContent = lead; $('lockForm').hidden = false;
+  $('midTxt').textContent = fmtMid(machineId()); $('licCancel').hidden = !canCancel; $('licIn').focus();
+}
+$('midCopy').onclick = () => { navigator.clipboard?.writeText(fmtMid(machineId())).then(() => flash('licMsg', 'Đã chép mã máy.', 'ok'), () => flash('licMsg', 'Anh bôi đen mã máy rồi chép giúp em.', '')); };
+$('licCancel').onclick = () => { $('lock').hidden = true; };
+$('licGo').onclick = async () => {
+  const code = $('licIn').value; flash('licMsg', 'Đang kiểm tra…', '');
+  const r = await verifyLicense(code);
+  if (!r.ok) { flash('licMsg', r.why, 'bad'); return; }
+  try { localStorage.setItem(LIC_KEY, code.trim()); } catch (e) {}
+  license = r; $('licIn').value = ''; $('lock').hidden = true;
+  flash('pdfMsg', `Đã kích hoạt Xpress Render cho ${r.name}${r.exp ? `, dùng đến ${fmtDateVN(r.exp)}` : ''}.`, 'ok');
+};
+$('licIn').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('licGo').click(); } });
+async function checkLicenseOnStart() {
+  if (!needLicense) return;
+  $('lock').hidden = false;
+  let saved = ''; try { saved = localStorage.getItem(LIC_KEY) || ''; } catch (e) {}
+  if (saved) { const r = await verifyLicense(saved); if (r.ok) { license = r; $('lock').hidden = true; return; } showLockForm(r.why, false); return; }
+  showLockForm('Nhập mã kích hoạt để dùng app.', false);
+}
+checkLicenseOnStart();
 /* ============================ phiên bản & cập nhật ============================ */
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.7.0';
 const CHANGELOG = [
+  { v: '1.7.0', d: '29/12/2026', items: ['Thêm mã kích hoạt: cần mã do Xpress Design cấp mới dùng được app', 'Mục Cập nhật hiện thông tin kích hoạt và Mã máy'] },
+  { v: '1.6.1', d: '29/12/2026', items: ['Kiểu bìa nào cũng chọn được tone Sáng hoặc Tối', 'Màu nền chọn ngay dưới khung xem trước, thêm nền Xám sáng'] },
   { v: '1.6.0', d: '29/12/2026', items: ['App Windows cài bằng file .exe, tự kiểm tra và cài bản mới qua GitHub', 'Nút Kiểm tra cập nhật trong mục Cập nhật'] },
   { v: '1.5.1', d: '29/12/2026', items: ['Mở được bằng file HTML trên Chrome hoặc Edge, để gửi cho người không dùng Claude'] },
   { v: '1.5.0', d: '29/12/2026', items: ['Cài được thành app Windows có icon và cửa sổ riêng', 'Thêm mục Cập nhật: xem phiên bản, nhật ký thay đổi, báo khi có bản mới'] },
@@ -4104,6 +4187,7 @@ function renderUpdate() {
     : desk?.fs || desk?.window ? 'Anh đang dùng app đã cài. App tự lên bản mới mỗi lần em sửa: anh chỉ cần đóng rồi mở lại. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
     : 'App tự lên bản mới mỗi lần em sửa, không cần cài lại. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.';
   const box = $('updInstall');
+  const licHtml = needLicense ? `<p class="hint">${license ? `Đã kích hoạt cho <b>${esc(license.name)}</b>${license.exp ? `, dùng đến ${esc(fmtDateVN(license.exp))}` : ', không thời hạn'}.` : 'Chưa kích hoạt.'} Mã máy: ${esc(fmtMid(machineId()))}</p><button class="sm" id="updLic">Đổi mã kích hoạt</button>` : '';
   if (XD) box.innerHTML = `<div class="tools"><button class="pri" id="updCheck">Kiểm tra cập nhật</button>${updState?.state === 'ready' ? '<button id="updRestart">Khởi động lại để cập nhật</button>' : ''}</div><p class="hint" id="updStateLine">${esc(updLine())}</p>`;
   else if (installState === 'available') box.innerHTML = '<button class="pri" id="updDoInstall">Cài thành app Windows</button><p class="hint">App sẽ có icon trên màn hình và thanh Start, mở trong cửa sổ riêng.</p>';
   else if (installState === 'installed') box.innerHTML = '<p class="hint">Máy này đã cài app.</p>' + (desk?.install?.open ? '<button id="updOpen">Mở app đã cài</button>' : '');
@@ -4112,6 +4196,8 @@ function renderUpdate() {
   else if (!window.claude) box.innerHTML = '';
   else if (!desk?.window) box.innerHTML = '<p class="hint">Cách cài thành app Windows:</p><ol class="steps"><li>Mở link app này trong ứng dụng Claude trên máy tính (không phải trình duyệt).</li><li>Bấm nút <b>Cài thành app</b> trên thanh trên cùng, hoặc chọn <b>Install as app</b> trong menu của trang.</li><li>Xác nhận trong hộp thoại của Claude. Từ đó anh mở Xpress Render từ menu Start như app bình thường.</li></ol>';
   else box.innerHTML = '';
+  if (licHtml) box.insertAdjacentHTML('beforeend', licHtml);
+  $('updLic') && ($('updLic').onclick = () => { $('upd').classList.remove('open'); showLockForm('Nhập mã kích hoạt mới.', !!license); });
   $('updDoInstall') && ($('updDoInstall').onclick = doInstall);
   $('updWebInstall') && ($('updWebInstall').onclick = webInstall);
   $('updCheck') && ($('updCheck').onclick = async () => { updState = { state: 'checking' }; renderUpdate(); const r = await XD.checkUpdates().catch(e => ({ state: 'error' })); if (r && r.state !== 'checking') { updState = r; renderUpdate(); } });
