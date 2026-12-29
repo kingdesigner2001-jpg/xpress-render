@@ -14,4 +14,4 @@ App tự kiểm tra bản mới mỗi lần mở, tải ngầm và cài khi tắ
 
 1. Sửa `index.html`, tăng `APP_VERSION` và thêm dòng vào `CHANGELOG`.
 2. Tăng `version` trong `package.json` cho trùng.
-3. Đẩy tag `vX.Y.Z`: GitHub Actions tự build file cài và đăng lên Releases.
+3. Đẩy lên nhánh `main`: khi `package.json` đổi, GitHub Actions tự build file cài và đăng lên Releases với tag `vX.Y.Z`.
