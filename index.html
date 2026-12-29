@@ -181,21 +181,97 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
 #licIn{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
 .empty{color:var(--mut);font-size:14px;padding:10px 2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== bố cục 1.9.3 ===== */
+:root{--hd:118px;accent-color:var(--gold)}
+::placeholder{color:#8b877f;opacity:1}
+input,select,textarea{font-size:15px}
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:block;padding:12px 20px 0;background:var(--bg);backdrop-filter:none}
+.hrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header .tools{align-items:center}
+header .tools button{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.sep{width:1px;height:24px;background:var(--ln);margin:0 4px}
+.tabs{margin:8px 0 0;border:0;overflow-x:auto}
+.tabs button{white-space:nowrap;padding:10px 12px;min-height:44px}
+.tabs button:hover{color:var(--ink)}
+.tabs button:focus-visible{outline-offset:-3px}
+#tabCnt{color:var(--gold);font-weight:500}
+main{padding-top:16px;min-height:calc(100vh - 190px)}
+button.quiet{background:transparent;border-color:transparent;color:var(--mut)}
+button.quiet:hover:not(:disabled){color:var(--ink);background:var(--p2)}
+button.quiet.del:hover:not(:disabled){color:var(--bad)}
+button.sq{width:36px;padding:0;display:inline-grid;place-items:center}
+h2.mt{margin-top:16px}
+/* chưa có ảnh: chỉ hiện chỗ bắt đầu */
+body.empty #tabs,body.empty #pdfWork,body.empty #a3,body.empty #secBox{display:none!important}
+body.empty #projBox{display:block!important}
+body.empty header{padding-bottom:12px}
+body:not(.empty) .drop{display:none}
+.home{grid-template-columns:repeat(3,minmax(0,1fr))}
+.home button{padding:16px}
+.home b{font-size:17px}.home span{font-size:14px}
+.drop.big{padding:44px 20px;margin:0 0 16px}
+.dropveil{position:fixed;inset:10px;border:2px dashed var(--gold);border-radius:14px;background:rgba(14,14,14,.86);z-index:40;display:none;place-items:center;font-size:20px;pointer-events:none}
+body.filedrag .dropveil{display:grid}
+/* bìa: khung xem trước đứng yên, chỉ cột bên phải cuộn */
+.top{grid-template-columns:minmax(0,1fr) minmax(380px,460px)}
+.pv{position:sticky;top:calc(var(--hd) + 14px)}
+.stage{height:calc(100vh - var(--hd) - 150px);min-height:320px}
+.stage canvas{max-height:100%}
+.top>.panel:not(.pv){padding:0;background:none;border:0}
+.tonerow{margin-top:14px}
+#styleHint{min-height:40px}
+.slot{font-size:12.5px}.pool{margin-top:8px}.pool img{height:60px}
+/* phòng: một hàng */
+.sec{padding:10px 12px}
+.sh{grid-template-columns:auto 214px minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,1.1fr) auto}
+.sh .fl input:first-child{flex:0 0 88px}
+.sh input{font-size:14px;min-height:36px;background:transparent;border-color:transparent}
+.sec:hover .sh input,.sh input:focus{border-color:var(--ln);background:#0b0b0b}
+.sh input.vi{font-size:15px}
+.sh .acts{flex-wrap:nowrap;gap:2px}
+.thumbs{margin-top:6px}
+/* A3 */
+#a3{grid-template-columns:200px minmax(0,1fr) 280px}
+.a3stage{max-width:calc((100vh - var(--hd) - 285px) * 1.414);min-width:min(100%,560px);margin:0 auto}
+.a3pool{margin-top:14px}.a3pool>.hint{display:none}
+#a3>.a3col:first-of-type,#a3>.a3col:last-child{position:sticky;top:calc(var(--hd) + 14px);max-height:calc(100vh - var(--hd) - 28px);overflow:auto}
+#a3List{max-height:calc(100vh - var(--hd) - 200px)}
+#a3Border{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#a3Border .chip{padding:6px 4px}
+#a3 label.check{margin-top:2px;align-items:flex-start;padding:6px 0}#a3 .check input{flex:none}
+/* thông báo */
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(620px,94vw);background:#1d1a14;border:1px solid #5a4c35;border-radius:12px;padding:10px 8px 10px 16px;z-index:35;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.dock .bar{margin:4px 8px 8px 0}
+.dockrow{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.dock p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.dock[data-kind=ok] p{color:#b9d6ab}.dock[data-kind=bad]{border-color:#8a4b40}.dock[data-kind=bad] p{color:#f0a698}
+.toast{bottom:92px}
+.pcard .tools{padding:0}
+.plist{flex-wrap:wrap;overflow:visible}
+footer{align-items:center}
+@media(max-width:1180px){header .tools .ic,header .sep{display:none}header .tools{gap:6px}header .tools button{padding:8px 11px}}
+@media(max-width:1280px){.sh{grid-template-columns:auto 214px minmax(0,1.4fr) minmax(0,1.2fr) auto}.sh .note{grid-column:2/-1;grid-row:2}}
+@media(max-width:1100px){#a3{grid-template-columns:minmax(0,1fr)}#a3>.a3col:first-of-type,#a3>.a3col:last-child{position:static;max-height:none}#a3List{max-height:none}.home{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){.top{grid-template-columns:minmax(0,1fr)}.pv{position:static}.stage{height:auto}.stage canvas{max-height:60vh}.sh{grid-template-columns:auto minmax(0,1fr) auto}.sh>*:nth-child(n+3){grid-column:2/-1;grid-row:auto}.sh .acts{justify-content:flex-start}}
+@media(max-width:700px){.home{grid-template-columns:minmax(0,1fr)}.sep{display:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><h1>Xpress Render</h1><span>ghép ảnh render thành hồ sơ PDF</span></div>
-  <div class="tools">
-    <button id="bAdd">Thêm ảnh</button>
-    <button id="bDir">Thêm thư mục</button>
-    <button id="bSave" disabled>Lưu dự án</button>
-    <button id="bUndo" disabled>Hoàn tác</button>
-    <button id="bAll" disabled>Xem trước</button>
-    <button id="bPdf" class="pri" disabled>Xuất PDF</button>
-    <button id="bUpd">Cập nhật <span class="badge" id="updBadge" hidden>Mới</span></button>
-    <button id="bInstall" hidden>Cài thành app</button>
+  <div class="hrow">
+    <div class="brand"><h1>Xpress Render</h1></div>
+    <div class="tools">
+      <button id="bAdd"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Thêm ảnh</button>
+      <button id="bDir"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Thêm thư mục</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button id="bUndo" disabled title="Hoàn tác (Ctrl+Z)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Hoàn tác</button>
+      <button id="bSave" disabled title="Lưu dự án (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg>Lưu dự án</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button id="bAll" disabled>Xem trước</button>
+      <button id="bPdf" class="pri" disabled>Xuất PDF</button>
+    </div>
   </div>
+  <nav class="tabs" id="tabs" aria-label="Chọn công việc"><button data-tab="photos" aria-pressed="true">Ảnh và phòng <span id="tabCnt"></span></button><button data-tab="pdf" aria-pressed="false">Bìa và hồ sơ PDF</button><button data-tab="a3" aria-pressed="false">Bản in A3</button><button data-tab="proj" aria-pressed="false">Dự án đã lưu</button></nav>
 </header>
 <input id="fImgs" type="file" accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp" multiple hidden>
 <input id="fDir" type="file" webkitdirectory multiple hidden>
@@ -204,23 +280,27 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
 <input id="fLogo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
 
 <main>
-  <nav class="tabs" id="tabs" aria-label="Chọn công việc"><button data-tab="pdf" aria-pressed="true">Hồ sơ PDF và ảnh bìa</button><button data-tab="a3" aria-pressed="false">Bản in A3<span class="new">MỚI</span></button></nav>
   <div class="home" id="home">
-    <button data-go="pdf"><span class="n">01</span><b>Hồ sơ PDF</b><span>Bìa, mục lục, trang ngắt từng phòng, gộp 2 đến 3 ảnh mỗi trang, bản nhẹ gửi Zalo.</span><i>Bắt đầu →</i></button>
-    <button data-go="fb"><span class="n">02</span><b>Ảnh bìa Facebook</b><span>9 kiểu bìa, tone sáng hoặc tối, đủ khổ ngang, dọc, vuông, A3.</span><i>Bắt đầu →</i></button>
-    <button data-go="a3"><span class="n">03</span><b>Bản in A3<span class="new">MỚI</span></b><span>Dàn trang A3 ngang để in trả hồ sơ cho khách: 8 bố cục, kéo thả ảnh, hoặc để app tự dàn.</span><i>Bắt đầu →</i></button>
-    <button data-go="proj"><span class="n">04</span><b>Dự án đã lưu</b><span>Mở lại dự án cũ với đủ ảnh, bố cục và thông tin, hoặc mở file dự án .zip.</span><i>Mở →</i></button>
+    <button data-go="pdf"><b>Hồ sơ PDF</b><span>Bìa, mục lục, trang ngắt từng phòng, bản nhẹ gửi Zalo.</span><i>Chọn thư mục ảnh</i></button>
+    <button data-go="a3"><b>Bản in A3</b><span>App tự dàn trang A3 ngang để in, anh chỉnh lại bằng kéo thả.</span><i>Chọn thư mục ảnh</i></button>
+    <button data-go="fb"><b>Ảnh bìa Facebook</b><span>9 kiểu bìa, đủ khổ ngang, dọc, vuông.</span><i>Chọn thư mục ảnh</i></button>
   </div>
-  <div id="pdfWork">
+  <div id="pdfWork" hidden>
   <div class="top">
     <section class="panel pv" aria-label="Xem trước">
       <div class="pvhead">
         <h2 id="pvTitle">Xem trước: trang bìa</h2>
-        <div class="chips" id="fmtChips" aria-label="Khổ bìa"></div>
+        <div class="chips" id="pvNav" aria-label="Chọn trang xem trước"><button class="chip" id="bBack" data-pv="cover">Bìa</button><button class="chip" id="bPvToc" data-pv="toc">Mục lục</button><button class="chip" id="bPvContact" data-pv="contact">Liên hệ</button><button class="chip" id="bPvWm" data-pv="wm">Logo chìm</button></div>
       </div>
       <div class="stage"><canvas id="cv" width="1024" height="1024"></canvas><span class="busy" id="busy"></span></div>
+    </section>
+
+    <section class="panel" aria-label="Thông tin hồ sơ">
+      <details class="acc" open style="margin-top:0"><summary>Bìa</summary><div class="accb">
+      <h2>Khổ bìa</h2>
+      <div class="chips" id="fmtChips" aria-label="Khổ bìa"></div>
       <div>
-        <h2>Kiểu bìa</h2>
+        <h2 class="mt">Kiểu bìa</h2>
         <div class="chips" id="styleChips"></div>
         <p class="hint" id="styleHint"></p>
         <div class="tonerow">
@@ -229,25 +309,12 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
         </div>
       </div>
       <div>
-        <h2>Ảnh bìa</h2>
+        <h2 class="mt">Ảnh bìa</h2>
         <div class="slots" id="slots"></div>
         <p class="hint">Bấm một ô rồi bấm ảnh trong kho, hoặc kéo ảnh từ kho hay từ danh sách bên dưới vào ô.</p>
         <div class="pool" id="pool" aria-label="Kho ảnh"></div>
       </div>
-      <div class="tools">
-        <button id="bBack" hidden>Quay lại trang bìa</button>
-        <button id="bJpg">Tải ảnh bìa (JPG)</button>
-      </div>
-      <div class="msg" id="jpgMsg"></div>
-    </section>
-
-    <section class="panel" aria-label="Thông tin hồ sơ">
-      <details class="acc" style="margin-top:0"><summary>Bộ mẫu thương hiệu</summary><div class="accb">
-      <p class="hint" style="margin:0 0 6px">Lưu kiểu bìa, tone, font, logo, liên hệ và logo chìm để dùng lại cho từng công ty hoặc khách.</p>
-      <div class="psrow"><select id="psSel" aria-label="Chọn bộ mẫu"></select><button class="sm" id="psDel" disabled>Xoá</button></div>
-      <div class="psrow" style="margin-top:8px"><input id="psName" placeholder="Tên bộ mẫu mới, VD: Xpress Design" aria-label="Tên bộ mẫu" maxlength="60"><button class="sm pri" id="psSave">Lưu bộ hiện tại</button></div>
-      <div class="tools" style="margin-top:8px"><button class="sm" id="psExport" disabled>Xuất bộ mẫu (.json)</button><button class="sm" id="psImport">Nhập bộ mẫu</button></div>
-      <div class="msg" id="psMsg"></div>
+      <div class="tools" style="margin-top:10px"><button id="bJpg">Tải ảnh bìa (JPG)</button></div>
       </div></details>
       <details class="acc" open><summary>Thông tin dự án</summary><div class="accb">
       <label for="project">Tên dự án (để trống thì ghép cơ bản: chỉ có ảnh)</label>
@@ -263,7 +330,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
       <label for="ptype">Loại công trình (dùng cho các kiểu tone sáng)</label>
       <input id="ptype" placeholder="VD: Nhà phố hiện đại">
       <label for="tagline">Câu giới thiệu</label>
-      <input id="tagline" placeholder="VD: Không gian sống ấm, tối giản, nhiều ánh sáng tự nhiên">
+      <input id="tagline" placeholder="VD: Không gian ấm, tối giản">
       <label for="highlights">Điểm nhấn (mỗi dòng một ý, tối đa 4)</label>
       <textarea id="highlights" placeholder="4 tầng · 12 không gian&#10;Phong cách Organic Modern&#10;Gỗ óc chó, đá travertine"></textarea>
       <label for="subtitle">Dòng phụ đề</label>
@@ -279,7 +346,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
       <div class="range"><input id="logoScale" type="range" min="50" max="250" step="5" value="100"><output id="logoOut">100%</output></div>
       <label class="check"><input id="logoBreaks" type="checkbox" checked> In logo nhỏ trên trang ngắt</label>
       </div></details>
-      <details class="acc" open><summary>Xuất file</summary><div class="accb">
+      <details class="acc"><summary>Tuỳ chọn xuất PDF</summary><div class="accb">
       <label for="mode">Kiểu ghép</label>
       <select id="mode"><option value="full">Đầy đủ: bìa, trang ngắt, ảnh</option><option value="basic">Cơ bản: chỉ có ảnh</option></select>
       <label for="perPage">Số ảnh mỗi trang</label>
@@ -300,11 +367,15 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
         <div><label for="wmOpacity">Độ đậm</label><div class="range"><input id="wmOpacity" type="range" min="10" max="80" step="5" value="35"><output id="wmOut">35%</output></div></div>
       </div>
       <p class="hint">Chưa có logo thì app dùng tên đơn vị thiết kế làm chữ chìm.</p>
-      <div class="tools" style="margin-top:10px"><button class="sm" id="bPvToc">Xem trang mục lục</button><button class="sm" id="bPvContact">Xem trang liên hệ</button><button class="sm" id="bPvWm">Xem logo chìm</button></div>
       <label class="check"><input id="remember" type="checkbox" checked> Nhớ đơn vị thiết kế, logo, font và nền trên máy này</label>
       </div></details>
-      <div class="bar" id="pbar" hidden><i></i></div>
-      <div class="msg" id="pdfMsg"></div>
+      <details class="acc"><summary>Bộ mẫu thương hiệu</summary><div class="accb">
+      <p class="hint" style="margin:0 0 6px">Lưu kiểu bìa, tone, font, logo, liên hệ và logo chìm để dùng lại cho từng công ty hoặc khách.</p>
+      <div class="psrow"><select id="psSel" aria-label="Chọn bộ mẫu"></select><button class="sm" id="psDel" disabled>Xoá</button></div>
+      <div class="psrow" style="margin-top:8px"><input id="psName" placeholder="Tên bộ mẫu mới, VD: Xpress Design" aria-label="Tên bộ mẫu" maxlength="60"><button class="sm pri" id="psSave">Lưu bộ hiện tại</button></div>
+      <div class="tools" style="margin-top:8px"><button class="sm" id="psExport" disabled>Xuất bộ mẫu (.json)</button><button class="sm" id="psImport">Nhập bộ mẫu</button></div>
+      <div class="msg" id="psMsg"></div>
+      </div></details>
     </section>
   </div>
 
@@ -313,7 +384,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
   <section id="a3" hidden aria-label="Bản in A3">
     <div class="a3bar">
       <div><h2 style="margin:0" id="a3PgTitle">Bản in A3 ngang</h2><p class="hint" style="margin:2px 0 0" id="a3Count"></p></div>
-      <div class="tools"><button id="a3Auto">Tự dàn lại</button><button id="a3All">Xem trước toàn bộ</button><select id="a3Dpi" aria-label="Độ nét khi in" style="width:auto"><option value="150">Nhẹ 150 dpi</option><option value="200">Chuẩn 200 dpi</option><option value="300">In đẹp 300 dpi</option></select><button id="a3Pdf" class="pri" disabled>Xuất PDF in A3</button></div>
+      <div class="tools"><button id="a3Auto">Tự dàn lại</button><button id="a3All" hidden>Xem trước toàn bộ</button><select id="a3Dpi" aria-label="Độ nét khi in" style="width:auto"><option value="150">Nhẹ 150 dpi</option><option value="200">Chuẩn 200 dpi</option><option value="300">In đẹp 300 dpi</option></select><button id="a3Pdf" class="pri" disabled hidden>Xuất PDF in A3</button></div>
     </div>
     <div class="a3col">
       <h2 style="margin-top:0">Các trang</h2>
@@ -328,14 +399,17 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
     </div>
     <div>
       <div class="a3stage"><canvas id="a3Cv" width="1200" height="848"></canvas><div id="a3Ov"></div></div>
-      <div class="bar" id="a3Bar" hidden><i></i></div>
-      <div class="msg" id="a3Msg"></div>
+    <div class="a3col a3pool">
+      <div class="pvhead"><h2 style="margin:0">Kho ảnh</h2><span class="hint" id="a3PoolInfo"></span></div>
+      <p class="hint" style="margin:4px 0 8px">Kéo ảnh vào ô trên trang, hoặc bấm một ô rồi bấm ảnh.</p>
+      <div id="a3Pool"></div>
+    </div>
     </div>
     <div class="a3col">
       <h2 style="margin-top:0">Bố cục trang này</h2>
       <div class="lays" id="a3Layouts"></div>
       <h2 style="margin-top:14px">Viền trang</h2>
-      <div class="chips" id="a3Border"><button class="chip" data-b="bleed">Tràn viền</button><button class="chip" data-b="thin">Viền mỏng</button><button class="chip" data-b="wide">Viền rộng</button></div>
+      <div class="chips" id="a3Border"><button class="chip" data-b="bleed">Tràn viền</button><button class="chip" data-b="thin">Mỏng</button><button class="chip" data-b="wide">Rộng</button></div>
       <label for="a3Mm">Độ rộng viền</label>
       <div class="range"><input id="a3Mm" type="range" min="3" max="30" step="1" value="14"><output id="a3MmOut">14 mm</output></div>
       <label for="a3Gap">Khe giữa các ảnh</label>
@@ -347,11 +421,6 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
       <label class="check"><input id="a3Cap" type="checkbox" checked> Dòng tên phòng, tên dự án và số trang</label>
       <p class="hint">Bìa dùng kiểu bìa, tone, màu nền, font và logo đang chọn ở mục Hồ sơ PDF. Tone sáng in nền giấy trắng ngà, tone tối in nền tối.</p>
     </div>
-    <div class="a3col a3pool">
-      <div class="pvhead"><h2 style="margin:0">Kho ảnh</h2><span class="hint" id="a3PoolInfo"></span></div>
-      <p class="hint" style="margin:4px 0 8px">Kéo ảnh thả vào ô trên trang, hoặc bấm một ô rồi bấm ảnh. Kéo ảnh giữa các ô để đổi chỗ, kéo trang trong danh sách để đổi thứ tự.</p>
-      <div id="a3Pool"></div>
-    </div>
   </section>
 
   <div class="drop big" id="drop">
@@ -362,17 +431,20 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
   </div>
 
   <div class="banner" id="layoutBar" hidden></div>
-  <section class="panel" id="projPanel" style="margin:0 0 18px">
+  <div id="projBox" hidden>
+  <section class="panel" id="projPanel">
     <div class="pvhead"><h2>Dự án đã lưu</h2><div class="tools"><button class="sm" id="bZip" disabled>Tải file dự án (.zip)</button><button class="sm" id="bOpenZip">Mở file dự án</button></div></div>
     <p class="hint">Bấm Lưu dự án trên thanh trên cùng: app giữ cả ảnh, bố cục và thông tin ngay trên máy này. File .zip dùng để chuyển sang máy khác.</p>
     <div class="plist" id="projList"></div>
-    <div class="msg" id="projMsg"></div>
   </section>
+  </div>
+  <div id="secBox">
   <div class="pvhead" id="secHead" hidden style="margin-bottom:10px">
     <h2 id="secCount"></h2>
     <div class="tools"><button id="bRegroup" class="sm">Nhóm lại từ đầu</button><button id="bClear" class="sm">Xoá hết ảnh</button></div>
   </div>
   <div class="secs" id="secs"></div>
+  </div>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Xem toàn bộ file">
@@ -388,6 +460,12 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
     <div id="updInstall"></div>
   </div>
 </div>
+<div class="dropveil" aria-hidden="true"><b>Thả ảnh hoặc thư mục vào đây</b></div>
+<div class="dock" id="dock" hidden>
+  <div class="bar" id="pbar" hidden><i></i></div><div class="bar" id="a3Bar" hidden><i></i></div>
+  <div class="dockrow"><p id="dockTxt" role="status" aria-live="polite"></p><button class="sm quiet" id="dockX">Đóng</button></div>
+</div>
+<div hidden><span id="pdfMsg"></span><span id="a3Msg"></span><span id="projMsg"></span><span id="jpgMsg"></span></div>
 <div class="toast" id="toast" hidden></div>
 <div class="lock" id="lock" hidden>
   <div class="lpanel">
@@ -407,7 +485,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
 
 <footer>
   <span>Xpress Render · bản <b id="verFoot"></b></span>
-  <span>Trang ảnh rộng 2048px, giữ tỉ lệ gốc, JPEG chất lượng 85</span>
+  <span class="tools"><button id="bInstall" class="sm quiet" hidden>Cài thành app</button><button id="bUpd" class="sm quiet">Cập nhật và mã kích hoạt <span class="badge" id="updBadge" hidden>Mới</span></button></span>
 </footer>
 
 <script>
@@ -3717,7 +3795,7 @@ async function openProject(id) {
     if (!d?.data) throw new Error('không tìm thấy dữ liệu');
     push(snapAll()); loadFiles(d.data.files, d.data.layout); projId = id; projName = d.meta?.name || '';
     flash('projMsg', `Đã mở dự án ${projName}: ${d.data.files.length} ảnh.`, 'ok');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTab('photos'); window.scrollTo({ top: 0 });
   } catch (e) { flash('projMsg', 'Không mở được dự án: ' + (e?.message || e), 'bad'); }
 }
 const delArm = {};
@@ -3794,7 +3872,7 @@ async function importZip(file) {
     const proj = JSON.parse(await pj.blob.text());
     const byPath = new Map(ents.map(e => [e.name, e]));
     const files = proj.files.filter(f => byPath.has(f.path)).map(f => { const ext = (f.name.split('.').pop() || '').toLowerCase(); return { key: f.key, name: f.name, path: f.dir || '', file: new File([byPath.get(f.path).blob], f.name, { type: MIME[ext] || '' }) }; });
-    push(snapAll()); loadFiles(files, proj.layout); projId = null; projName = proj.name || '';
+    push(snapAll()); loadFiles(files, proj.layout); setTab('photos'); projId = null; projName = proj.name || '';
     flash('projMsg', `Đã mở file dự án ${projName}: ${files.length} ảnh. Bấm Lưu dự án để giữ lại trên máy này.`, 'ok');
   } catch (e) { flash('projMsg', 'Không mở được: ' + (e?.message || e), 'bad'); }
 }
@@ -3812,7 +3890,7 @@ async function drawPreview() {
     const t = pvTarget.type;
     c = sec ? await renderBreak(sec, .5) : t === 'toc' ? await renderToc(.5, pageList(true)) : t === 'contact' ? await renderContact(.5) : t === 'wm' ? await imagePreview(pvTarget.id) : await renderCover(.5);
     $('pvTitle').textContent = sec ? 'Xem trước: trang ngắt ' + sec.vi : t === 'toc' ? 'Xem trước: trang mục lục' : t === 'contact' ? 'Xem trước: trang liên hệ' : t === 'wm' ? 'Xem trước: logo chìm trên ảnh' : 'Xem trước: trang bìa';
-    $('bBack').hidden = t === 'cover';
+    document.querySelectorAll('#pvNav [data-pv]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pv === t)));
   } catch (e) { console.error(e); $('busy').textContent = 'Lỗi khi vẽ: ' + e.message; return; }
   if (run !== pvRun) return;
   const cv = $('cv'); cv.width = c.width; cv.height = c.height; cv.getContext('2d').drawImage(c, 0, 0);
@@ -3859,9 +3937,9 @@ function renderPool() {
 function totalImgs() { return sections.reduce((a, s) => a + s.files.length, 0); }
 function renderSecs() {
   const n = totalImgs();
-  $('drop').classList.toggle('big', !n);
+  document.body.classList.toggle('empty', !n); $('tabCnt').textContent = n || '';
   $('secHead').hidden = !n;
-  $('secCount').textContent = `${sections.length} không gian · ${n} ảnh`;
+  $('secCount').textContent = `${sections.length} phòng · ${n} ảnh`;
   ['bAll', 'bPdf'].forEach(b => $(b).disabled = !n);
   $('secs').innerHTML = sections.map((s, si) => `
   <section class="sec" data-sid="${s.id}">
@@ -3870,16 +3948,15 @@ function renderSecs() {
       <div class="fl"><input data-f="floor_vi" value="${esc(s.floor_vi)}" placeholder="Tầng" aria-label="Tầng (Việt)"><input data-f="floor_en" value="${esc(s.floor_en)}" placeholder="Floor" aria-label="Tầng (Anh)"></div>
       <input class="vi" data-f="vi" value="${esc(s.vi)}" aria-label="Tên không gian (Việt)">
       <input data-f="en" value="${esc(s.en)}" placeholder="Tên tiếng Anh" aria-label="Tên không gian (Anh)">
+      <input class="note" data-f="note" value="${esc(s.note)}" placeholder="Dòng phụ, VD: PHƯƠNG ÁN 1" title="Dòng phụ trên trang ngắt" aria-label="Dòng phụ">
       <div class="acts">
-        <span class="cnt">${s.files.length} ảnh</span>
-        <button class="sm" data-act="up" ${si ? '' : 'disabled'} aria-label="Đưa lên">Lên</button>
-        <button class="sm" data-act="down" ${si < sections.length - 1 ? '' : 'disabled'} aria-label="Đưa xuống">Xuống</button>
-        <button class="sm" data-act="merge" ${si ? '' : 'disabled'} title="Gộp vào không gian phía trên">Gộp lên</button>
-        <button class="sm" data-act="view">Xem trang ngắt</button>
-        <button class="sm" data-act="del" aria-label="Xoá không gian này">Xoá</button>
+        <button class="sm sq" data-act="up" ${si ? '' : 'disabled'} title="Đưa lên" aria-label="Đưa lên"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+        <button class="sm sq" data-act="down" ${si < sections.length - 1 ? '' : 'disabled'} title="Đưa xuống" aria-label="Đưa xuống"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="sm quiet" data-act="merge" ${si ? '' : 'disabled'} title="Gộp vào phòng phía trên">Gộp lên</button>
+        <button class="sm quiet" data-act="view">Trang ngắt</button>
+        <button class="sm quiet del" data-act="del" aria-label="Xoá phòng này">Xoá</button>
       </div>
     </div>
-    <div class="sub"><input data-f="note" value="${esc(s.note)}" placeholder="Dòng phụ trên trang ngắt (vd PHƯƠNG ÁN 1 · OPTION 1)" aria-label="Dòng phụ"></div>
     <div class="thumbs" data-sid="${s.id}">${s.files.map((id, i) => { const im = imgs.get(id); return `
       <figure draggable="true" data-iid="${id}" tabindex="0">
         ${im.url ? `<img alt="" src="${im.url}">` : '<div class="ph"></div>'}
@@ -3969,7 +4046,16 @@ async function readEntries(entry, out, prefix) {
     for (;;) { const batch = await new Promise(r => rd.readEntries(r, () => r([]))); if (!batch.length) break; for (const e of batch) await readEntries(e, out); }
   }
 }
-function flash(id, t, kind) { const el = $(id); el.textContent = t; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+// thông báo việc chính hiện ở một chỗ cố định dưới màn hình; báo xong tự ẩn, lỗi thì chờ bấm Đóng
+const DOCK = ['pdfMsg', 'a3Msg', 'projMsg', 'jpgMsg']; let dockT = 0;
+function flash(id, t, kind) {
+  const el = $(id); el.textContent = t; el.className = 'msg' + (kind ? ' ' + kind : '');
+  if (!DOCK.includes(id)) return;
+  clearTimeout(dockT); $('dock').hidden = !t; $('dockTxt').textContent = t; $('dock').dataset.kind = kind || '';
+  if (t && kind !== 'bad' && !/^(Đang|Làm nhẹ)/.test(t)) dockT = setTimeout(() => { $('dock').hidden = true; }, 7000);
+}
+new ResizeObserver(() => document.documentElement.style.setProperty('--hd', document.querySelector('header').offsetHeight + 'px')).observe(document.querySelector('header'));
+$('dockX').onclick = () => { clearTimeout(dockT); $('dock').hidden = true; };
 
 /* ============================ thao tác danh sách ============================ */
 function secOf(iid) { return sections.find(s => s.files.includes(iid)); }
@@ -3986,7 +4072,7 @@ $('secs').addEventListener('click', e => {
   const secEl = b.closest('.sec'), s = sections.find(x => x.id === secEl.dataset.sid), si = sections.indexOf(s);
   const fig = b.closest('figure'), iid = fig?.dataset.iid, ii = iid ? s.files.indexOf(iid) : -1;
   const act = b.dataset.act;
-  if (act === 'view') { pvTarget = { type: 'break', sid: s.id }; schedulePreview(0); $('cv').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (act === 'view') { pvTarget = { type: 'break', sid: s.id }; setTab('pdf'); schedulePreview(0); window.scrollTo({ top: 0 }); return; }
   push();
   if (act === 'up' && si > 0) [sections[si - 1], sections[si]] = [sections[si], sections[si - 1]];
   else if (act === 'down' && si < sections.length - 1) [sections[si + 1], sections[si]] = [sections[si], sections[si + 1]];
@@ -4024,7 +4110,7 @@ document.addEventListener('dragend', () => { drag = null; document.querySelector
 function clearMarks() { document.querySelectorAll('.over,.dropb').forEach(el => el.classList.remove('over', 'dropb')); }
 document.addEventListener('dragover', e => {
   const files = !drag && [...(e.dataTransfer?.types || [])].includes('Files');
-  if (files) { e.preventDefault(); $('drop').classList.add('over'); return; }
+  if (files) { e.preventDefault(); document.body.classList.add('filedrag'); return; }
   if (!drag) return;
   clearMarks();
   const slot = e.target.closest('.slot');
@@ -4034,11 +4120,11 @@ document.addEventListener('dragover', e => {
     if (th) { e.preventDefault(); th.classList.add('over'); fig?.classList.add('dropb'); }
   } else if (drag.type === 'sec') { const sec = e.target.closest('.sec'); if (sec) { e.preventDefault(); sec.classList.add('over'); } }
 });
-document.addEventListener('dragleave', e => { if (e.target === document.documentElement || !e.relatedTarget) $('drop').classList.remove('over'); });
+document.addEventListener('dragleave', e => { if (e.target === document.documentElement || !e.relatedTarget) document.body.classList.remove('filedrag'); });
 document.addEventListener('drop', async e => {
   if (!drag) {
     if (![...(e.dataTransfer?.types || [])].includes('Files')) return;
-    e.preventDefault(); $('drop').classList.remove('over');
+    e.preventDefault(); document.body.classList.remove('filedrag');
     const items = [...(e.dataTransfer.items || [])].map(i => i.webkitGetAsEntry?.()).filter(Boolean);
     let dir = '';
     if (items.length && items.some(i => i.isDirectory)) { const out = []; for (const it of items) { if (it.isDirectory && !dir) dir = it.name; await readEntries(it, out); } addFiles(out, dir); }
@@ -4136,9 +4222,9 @@ for (const id of EXTRA_IDS) $(id).addEventListener(/^(ct|wmOp)/.test(id) ? 'inpu
   else if (id === 'optContact') { if ($(id).checked) pvTarget = { type: 'contact' }; schedulePreview(0); }
   else if (/^(optWm|wmPos|wmOpacity)$/.test(id)) { const f = sections.find(s => s.files.length); if (f && $('optWm').checked) { pvTarget = { type: 'wm', id: f.files[0] }; schedulePreview(60); } }
 });
-$('bPvToc').onclick = () => { pvTarget = { type: 'toc' }; schedulePreview(0); $('cv').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-$('bPvContact').onclick = () => { pvTarget = { type: 'contact' }; schedulePreview(0); $('cv').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-$('bPvWm').onclick = () => { const f = sections.find(s => s.files.length); if (!f) { flash('pdfMsg', 'Anh thêm ảnh trước để xem logo chìm.', ''); return; } pvTarget = { type: 'wm', id: f.files[0] }; schedulePreview(0); $('cv').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+$('bPvToc').onclick = () => { pvTarget = { type: 'toc' }; schedulePreview(0); };
+$('bPvContact').onclick = () => { pvTarget = { type: 'contact' }; schedulePreview(0); };
+$('bPvWm').onclick = () => { const f = sections.find(s => s.files.length); if (!f) { flash('pdfMsg', 'Anh thêm ảnh trước để xem logo chìm.', ''); return; } pvTarget = { type: 'wm', id: f.files[0] }; schedulePreview(0); };
 $('bSave').onclick = saveProject;
 $('bZip').onclick = exportZip;
 $('bOpenZip').onclick = () => $('fZip').click();
@@ -4493,7 +4579,8 @@ window.__a3 = { a3, a3Auto, renderA3Page, exportA3, LAYOUTS };
 /* ---- chọn chế độ: hồ sơ PDF / bản in A3 ---- */
 function setTab(t) {
   document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
-  $('pdfWork').hidden = t !== 'pdf'; $('a3').hidden = t !== 'a3'; $('bPdf').textContent = t === 'a3' ? 'Xuất PDF A3' : 'Xuất PDF'; document.body.classList.toggle('a3mode', t === 'a3');
+  $('pdfWork').hidden = t !== 'pdf'; $('a3').hidden = t !== 'a3'; $('secBox').hidden = t !== 'photos'; $('projBox').hidden = t !== 'proj'; $('bPdf').textContent = t === 'a3' ? 'Xuất PDF A3' : 'Xuất PDF'; document.body.classList.toggle('a3mode', t === 'a3');
+  window.scrollTo(0, 0);
   if (t === 'a3') { a3Sync(); renderA3(); }
   try { localStorage.setItem('xpress.tab', t); } catch (e) {}
 }
@@ -4501,8 +4588,7 @@ $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) setT
 $('home').onclick = e => {
   const b = e.target.closest('[data-go]'); if (!b) return;
   const g = b.dataset.go;
-  if (g === 'proj') { $('projPanel').scrollIntoView({ behavior: 'smooth' }); return; }
-  setTab(g === 'a3' ? 'a3' : 'pdf');
+  setTab(g === 'a3' ? 'a3' : g === 'fb' ? 'pdf' : 'photos');
   if (g === 'fb') { opt.format = 'land'; renderOptions(); schedulePreview(0); }
   if (!totalImgs()) $('fDir').click();
 };
@@ -4776,7 +4862,7 @@ addEventListener('online', refreshRevoked);
 /* ============================ phiên bản & cập nhật ============================ */
 const APP_VERSION = '1.9.3';
 const CHANGELOG = [
-  { v: '1.9.3', d: '29/12/2026', items: ['Render đè lên ảnh đã thêm không còn làm mất ảnh khi xuất hoặc lưu dự án', 'Hoàn tác sau khi mở dự án khác không còn ghi đè nhầm dự án', 'Ảnh trùng tên ở các thư mục con không bị mất, tự chia tầng theo tên thư mục con', 'Bản in A3: ảnh thêm sau tự vào trang, ảnh nét hơn, nút Xuất PDF trên cùng xuất đúng bản A3', 'Nhận đúng tầng trệt, hầm, lửng, thượng và phòng vệ sinh theo phòng'] },
+  { v: '1.9.3', d: '29/12/2026', items: ['Render đè lên ảnh đã thêm không còn làm mất ảnh khi xuất hoặc lưu dự án', 'Hoàn tác sau khi mở dự án khác không còn ghi đè nhầm dự án', 'Ảnh trùng tên ở các thư mục con không bị mất, tự chia tầng theo tên thư mục con', 'Bản in A3: ảnh thêm sau tự vào trang, ảnh nét hơn, nút Xuất PDF trên cùng xuất đúng bản A3', 'Nhận đúng tầng trệt, hầm, lửng, thượng và phòng vệ sinh theo phòng', 'Giao diện chia theo việc: Ảnh và phòng, Bìa và hồ sơ PDF, Bản in A3, Dự án đã lưu; khung xem trước luôn trong tầm mắt'] },
   { v: '1.9.2', d: '29/12/2026', items: ['Sửa giao diện: ẩn thẻ chọn việc khi đã có ảnh, bỏ ô thừa, nút to dễ bấm hơn, danh sách trang A3 rõ hơn, khung thả ảnh gọn lại'] },
   { v: '1.9.1', d: '29/12/2026', items: ['Bỏ nhật ký cập nhật và thông báo bản mới khỏi màn hình người dùng'] },
   { v: '1.9.0', d: '29/12/2026', items: ['Bản in A3 ngang: tự dàn trang theo phòng, 8 bố cục, kéo thả ảnh, thêm hoặc xoá trang, bìa và mục lục A3', 'Chọn viền: tràn viền, viền mỏng, viền rộng, chỉnh độ rộng viền và khe giữa ảnh', 'Hồ sơ PDF gộp 2 đến 3 ảnh mỗi trang, giữ nguyên khung ảnh', 'Giao diện gọn hơn: màn hình chọn công việc, các mục cài đặt gập lại được'] },
