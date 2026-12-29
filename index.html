@@ -2716,34 +2716,49 @@ var qrcode = function() {
 const W0 = 2048;
 const EXT = /\.(jpe?g|png|webp|bmp)$/i;
 const SPACES = [
-  [/khach\s*bep|khach\s*-\s*bep|lk/, 'PHÒNG KHÁCH – BẾP', 'LIVING ROOM & KITCHEN'],
-  [/bep\s*an|an\s*bep|bep\s*-\s*an/, 'BẾP – PHÒNG ĂN', 'KITCHEN & DINING'],
-  [/master\s*(wc|vs|ve sinh|bath)/, 'VỆ SINH MASTER', 'MASTER BATHROOM'],
+  [/khach\s*bep|\blk\b/, 'PHÒNG KHÁCH – BẾP', 'LIVING ROOM & KITCHEN'],
+  [/bep\s*an\b|\ban\s*bep/, 'BẾP – PHÒNG ĂN', 'KITCHEN & DINING'],
+  [/thong\s*tang/, 'THÔNG TẦNG', 'DOUBLE-HEIGHT VOID'],
+  [/thay\s*do|walk\s*in|closet/, 'PHÒNG THAY ĐỒ', 'WALK-IN CLOSET'],
   [/master/, 'PHÒNG NGỦ MASTER', 'MASTER BEDROOM'],
   [/con\s*trai/, 'PHÒNG CON TRAI', "SON'S BEDROOM"],
   [/con\s*gai/, 'PHÒNG CON GÁI', "DAUGHTER'S BEDROOM"],
-  [/(ph|phong)?\s*ngu|pn\b|bedroom/, 'PHÒNG NGỦ', 'BEDROOM'],
-  [/thay\s*do|walk/, 'PHÒNG THAY ĐỒ', 'WALK-IN CLOSET'],
+  [/ngu(?![a-z])|\bpn(?![a-z])|bedroom/, 'PHÒNG NGỦ', 'BEDROOM'],
   [/xong\s*hoi|sauna/, 'PHÒNG XÔNG HƠI', 'SAUNA ROOM'],
-  [/tho/, 'PHÒNG THỜ', 'ALTAR ROOM'],
-  [/sinh\s*hoat|shc/, 'SINH HOẠT CHUNG', 'FAMILY ROOM'],
+  [/\btho\b/, 'PHÒNG THỜ', 'ALTAR ROOM'],
+  [/sinh\s*hoat|\bshc\b/, 'SINH HOẠT CHUNG', 'FAMILY ROOM'],
+  [/van\s*phong/, 'VĂN PHÒNG', 'OFFICE'],
+  [/phong\s*hoc/, 'PHÒNG HỌC', 'STUDY ROOM'],
   [/lam\s*viec|wfh|doc\s*sach/, 'PHÒNG LÀM VIỆC', 'STUDY ROOM'],
-  [/gara|garage|o\s*to/, 'GARA Ô TÔ', 'GARAGE'],
+  [/gara|garage|\bo\s*to\b/, 'GARA Ô TÔ', 'GARAGE'],
   [/sanh\s*thang/, 'SẢNH THANG', 'STAIR LOBBY'],
   [/sanh/, 'SẢNH TẦNG', 'FLOOR LOBBY'],
-  [/thang/, 'CẦU THANG', 'STAIRCASE'],
+  [/thang\s*may|elevator/, 'THANG MÁY', 'ELEVATOR'],
+  [/\bthang\b/, 'CẦU THANG', 'STAIRCASE'],
   [/lavabo/, 'LAVABO', 'WASHBASIN AREA'],
-  [/wc|vs\b|ve\s*sinh|bath|toilet/, 'VỆ SINH', 'BATHROOM'],
-  [/giat|phoi/, 'KHU GIẶT PHƠI', 'LAUNDRY AREA'],
+  [/\bgiat|\bphoi/, 'KHU GIẶT PHƠI', 'LAUNDRY AREA'],
   [/ban\s*cong|logia/, 'BAN CÔNG', 'BALCONY'],
   [/khach/, 'PHÒNG KHÁCH', 'LIVING ROOM'],
   [/bep/, 'BẾP', 'KITCHEN'],
   [/\ban\b|dining/, 'PHÒNG ĂN', 'DINING ROOM'],
   [/gym/, 'PHÒNG GYM', 'GYM'],
   [/karaoke|giai\s*tri|cinema/, 'PHÒNG GIẢI TRÍ', 'ENTERTAINMENT ROOM'],
+  [/san\s*thuong/, 'SÂN THƯỢNG', 'ROOF TERRACE'],
   [/san\s*vuon|vuon|garden/, 'SÂN VƯỜN', 'GARDEN'],
-  [/tum|mai/, 'TẦNG TUM', 'ROOFTOP FLOOR'],
+  [/mat\s*tien|facade/, 'MẶT TIỀN', 'FACADE'],
+  [/\btum\b|\bmai\b/, 'TẦNG TUM', 'ROOFTOP FLOOR'],
 ];
+// phòng vệ sinh xét trước, vì tên hay kèm phòng nó thuộc về (wc master, wc ngu 2)
+const WC = /\b(wc|vs|bath(room)?|toilet)(?![a-z])|ve\s*sinh|\b(nha|phong)\s*tam\b/;
+function parseWc(rest) {
+  if (/master/.test(rest)) return ['VỆ SINH MASTER', 'MASTER BATHROOM'];
+  if (/con\s*trai/.test(rest)) return ['VỆ SINH CON TRAI', "SON'S BATHROOM"];
+  if (/con\s*gai/.test(rest)) return ['VỆ SINH CON GÁI', "DAUGHTER'S BATHROOM"];
+  const m = rest.match(/(?:ngu|\bpn|bedroom)(?![a-z])\s*(\d*)/);
+  if (m) return [`VỆ SINH PHÒNG NGỦ ${m[1]}`.trim(), `BEDROOM ${m[1]} BATHROOM`.replace(/\s+/g, ' ')];
+  const n = rest.match(/(\d+)\s*$/);
+  return n ? [`VỆ SINH ${n[1]}`, `BATHROOM ${n[1]}`] : ['VỆ SINH', 'BATHROOM'];
+}
 const ORDER = ['GARA','SẢNH','CẦU THANG','PHÒNG KHÁCH','BẾP','PHÒNG ĂN','SINH HOẠT','PHÒNG LÀM VIỆC','PHÒNG GIẢI TRÍ','PHÒNG GYM','PHÒNG NGỦ MASTER','VỆ SINH MASTER','PHÒNG THAY ĐỒ','PHÒNG CON','PHÒNG NGỦ','PHÒNG XÔNG','LAVABO','VỆ SINH','KHU GIẶT','BAN CÔNG','PHÒNG THỜ','TẦNG TUM','SÂN VƯỜN'];
 
 const stripVn = s => s.replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFD').replace(/\p{Mn}/gu,'').toLowerCase();
@@ -2753,31 +2768,56 @@ const ordinal = n => n + ((n % 100 >= 10 && n % 100 <= 20) ? 'TH' : ({1:'ST',2:'
 const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const cmpSort = (a, b) => { for (let i = 0; i < 4; i++) { const c = typeof a[i] === 'number' ? a[i] - b[i] : cmp(a[i], b[i]); if (c) return c; } return 0; };
 const baseName = n => n.replace(/\.[^.]*$/, '');
-const imgNum = n => { const m = baseName(n).match(/\((\d+)\)\s*$/); return m ? +m[1] : 1e6; };
-const groupKey = n => baseName(n).replace(/\s*\(\d+\)\s*$/, '').replace(/\s+/g, ' ').trim();
+// số thứ tự ảnh: (3) ở cuối, hoặc đuôi có số 0 đứng trước như _01, _0001 (trừ số tầng, số phương án)
+const tailNum = n => { const b = baseName(n); if (/\(\d+\)\s*$/.test(b)) return null; const m = b.match(/^(.*?)[\s_.\-]+(\d{2,})\s*$/); return m && m[1] && !/(^|[^a-z])(pa|phuong an|option|opt|tang|lau|ham|t|f|l|b)\s*$/.test(stripVn(m[1])) ? { stem: m[1], n: +m[2], pad: /^0|^\d{3}/.test(m[2]) } : null; };
+const imgNum = n => { const m = baseName(n).match(/\((\d+)\)\s*$/); if (m) return +m[1]; const t = tailNum(n); return t ? t.n : 1e6; };
+const groupKey = (n, stems) => { const t = tailNum(n); const b = t && (t.pad || stems?.has(stripVn(t.stem))) ? t.stem : baseName(n).replace(/\s*\(\d+\)\s*$/, ''); return b.replace(/\s+/g, ' ').trim(); };
 const trimSep = s => s.replace(/^[ \-_]+|[ \-_]+$/g, '');
 
 function parseFloor(k) {
   let m = k.match(/^\s*(tang|lau|t|f|l)\s*\.?\s*(\d+)\s*[-_.:]*\s*(.*)$/);
-  if (m) { const n = +m[2], w = m[1] === 'lau' ? 'LẦU' : 'TẦNG'; return [n, `${w} ${n}`, `${ordinal(n)} FLOOR`, m[3]]; }
-  m = k.match(/^\s*(tum|mai|roof)(?![a-z0-9])\s*[-_.:]*\s*(.*)$/);
+  if (m) { const n = +m[2], w = m[1] === 'lau' ? 'LẦU' : 'TẦNG'; return [m[1] === 'lau' ? n + 1 : n, `${w} ${n}`, `${ordinal(n)} FLOOR`, m[3]]; }
+  m = k.match(/^\s*(?:tang\s*)?(tret|ground)(?![a-z0-9])\s*[-_.:]*\s*(.*)$/);
+  if (m) return [1, 'TẦNG TRỆT', 'GROUND FLOOR', m[2]];
+  m = k.match(/^\s*(?:tang\s*)?(lung|mezzanine)(?![a-z0-9])\s*[-_.:]*\s*(.*)$/);
+  if (m) return [1.5, 'TẦNG LỬNG', 'MEZZANINE', m[2]];
+  m = k.match(/^\s*tang\s*thuong(?![a-z0-9])\s*[-_.:]*\s*(.*)$/);
+  if (m) return [900, 'TẦNG THƯỢNG', 'ROOFTOP FLOOR', m[1] || 'san thuong'];
+  m = k.match(/^\s*(?:tang\s*)?(tum|mai|roof)(?![a-z0-9])\s*[-_.:]*\s*(.*)$/);
   if (m) return [900, 'TẦNG TUM', 'ROOFTOP FLOOR', m[2] || 'tum'];
-  m = k.match(/^\s*(ham|b)\s*(\d*)(?![a-z0-9])\s*[-_.:]*\s*(.*)$/);
+  m = k.match(/^\s*(?:tang\s*)?(ham|b)\s*(\d*)(?![a-z0-9])\s*[-_.:]*\s*(.*)$/);
   if (m && (m[1] === 'ham' || m[2])) { const n = +(m[2] || 1); return [-n, m[2] ? `TẦNG HẦM ${n}` : 'TẦNG HẦM', m[2] ? `BASEMENT ${n}` : 'BASEMENT', m[3]]; }
   return [500, '', '', k];
 }
-function parseSpace(rest) {
+function parseSpace(rest0) {
+  const rest = rest0.replace(/[_\-.]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (WC.test(rest)) return parseWc(rest);
   const num = rest.match(/(\d+)\s*$/);
   for (const [re, vi, en] of SPACES) if (re.test(rest)) {
-    if (num && ['PHÒNG NGỦ','VỆ SINH','PHÒNG KHÁCH'].includes(vi) && !/pa\s*\d+\s*$/.test(rest)) return [`${vi} ${num[1]}`, `${en} ${num[1]}`];
+    if (num && ['PHÒNG NGỦ','PHÒNG KHÁCH'].includes(vi) && !/pa\s*\d+\s*$/.test(rest)) return [`${vi} ${num[1]}`, `${en} ${num[1]}`];
     return [vi, en];
   }
-  return [trimSep(rest).toUpperCase(), ''];
+  return [trimSep(rest0).toUpperCase(), ''];
+}
+// tên để nhóm: lấy từ tên file, thiếu tầng hoặc tên file chỉ là số thì lấy từ thư mục con (vd T1/khach/1.jpg)
+function groupLabel(im, stems) {
+  const base = groupKey(im.name, stems), segs = (im.path || '').split('/').slice(0, -1).map(x => x.trim()).filter(Boolean);
+  if (!segs.length) return base;
+  const plain = /^(img|dsc|view|cam|camera|render|anh)?[\s_.\-]*\d*$/.test(stripVn(base)), inName = parseFloor(stripVn(base));
+  let floor = '', space = plain ? '' : base;
+  for (const seg of [...segs].reverse()) {
+    const k = stripVn(seg), f = parseFloor(k), has = f[0] !== 500;
+    if (!space) space = trimSep(has ? f[3] : k);
+    if (has && !floor) floor = f[1];
+  }
+  if (!space) space = base;
+  return floor && inName[0] === 500 ? `${floor} - ${space}` : space;
 }
 function planGroups(list) {
+  const stems = new Set(list.map(im => tailNum(im.name)).filter(t => t?.pad).map(t => stripVn(t.stem)));
   const sorted = [...list].sort((a, b) => cmp(a.name, b.name));
   const g = new Map();
-  for (const im of sorted) { const k = groupKey(im.name).toLowerCase(); if (!g.has(k)) g.set(k, []); g.get(k).push(im); }
+  for (const im of sorted) { const k = groupLabel(im, stems).toLowerCase(); if (!g.has(k)) g.set(k, []); g.get(k).push(im); }
   const out = [];
   for (const [key, fl] of g) {
     const [fs, fvi, fen, rest0] = parseFloor(stripVn(key));
@@ -2927,6 +2967,21 @@ const hline = (ctx, x1, x2, y, color, lw) => { ctx.fillStyle = color; ctx.fillRe
 const vline = (ctx, x, y1, y2, color, lw) => { ctx.fillStyle = color; ctx.fillRect(x - lw / 2, y1, lw, y2 - y1); };
 
 /* ============================ ảnh ============================ */
+// File của trình duyệt chỉ trỏ tới file trên ổ đĩa: render đè lên là không đọc được nữa. Vì vậy app giữ bản sao ngay khi thêm ảnh.
+function pin(im) {
+  if (!im.pinP) im.pinP = (async () => { const f = im.file, buf = await f.arrayBuffer(); im.disk = f; im.file = new File([buf], im.name, { type: f.type }); })();
+  return im.pinP;
+}
+async function pinAll(ids) {
+  for (const id of ids) { const im = imgs.get(id); if (im) try { await pin(im); } catch (e) { throw new Error(`không đọc được ảnh ${im.name}, anh bỏ ảnh này ra rồi thêm lại`); } }
+}
+// ảnh đã render lại (hoặc bị xoá, đổi tên) sau khi thêm vào app
+async function staleNote(ids) {
+  const old = [];
+  for (const id of ids) { const im = imgs.get(id); if (im?.disk) try { await im.disk.slice(0, 1).arrayBuffer(); } catch (e) { old.push(im.name); } }
+  return old.length ? ` Lưu ý: ${old.length} ảnh đã thay đổi trên ổ đĩa sau khi thêm vào app (${old.slice(0, 3).join(', ')}${old.length > 3 ? '…' : ''}), app đang dùng bản cũ. Muốn lấy bản mới, anh bỏ ảnh đó ra rồi thêm lại.` : '';
+}
+let strictImg = false; // đang xuất file: ảnh lỗi phải báo, không để ô trống
 const bmpCache = new Map(); // khoá id@rộng
 async function getBmp(id, targetW) {
   const im = imgs.get(id); if (!im) return null;
@@ -2935,11 +2990,14 @@ async function getBmp(id, targetW) {
   if (bmpCache.has(key)) { const b = bmpCache.get(key); bmpCache.delete(key); bmpCache.set(key, b); return b; }
   let b;
   try { b = im.w ? await createImageBitmap(im.file, { resizeWidth: tw0, resizeHeight: Math.max(1, Math.round(im.h * tw0 / im.w)), resizeQuality: 'high' }) : await createImageBitmap(im.file); }
-  catch (e) { try { b = await createImageBitmap(im.file); } catch (e2) { return null; } }
+  catch (e) { try { b = await createImageBitmap(im.file); } catch (e2) { if (strictImg) throw new Error('không đọc được ảnh ' + im.name); return null; } }
   bmpCache.set(key, b);
-  while (bmpCache.size > 10) { const [k, v] = bmpCache.entries().next().value; v.close?.(); bmpCache.delete(k); }
+  const px = () => { let n = 0; for (const v of bmpCache.values()) n += v.width * v.height; return n; };
+  while (bmpCache.size > 10 || (bmpCache.size > 4 && px() > 9e7)) { const [k, v] = bmpCache.entries().next().value; v.close?.(); bmpCache.delete(k); }
   return b;
 }
+// bề rộng ảnh cần để phủ kín khung w×h mà không bị phóng to
+function coverW(id, w, h) { const im = imgs.get(id); return Math.min(6000, im?.w ? Math.max(w, h * im.w / im.h) : 6000); }
 function clearBmpCache() { for (const v of bmpCache.values()) v.close?.(); bmpCache.clear(); }
 function drawCoverImg(ctx, b, x, y, w, h, T) {
   if (!b) { ctx.fillStyle = T.dark ? '#262523' : '#d8d4cc'; ctx.fillRect(x, y, w, h); return; }
@@ -2998,7 +3056,7 @@ async function renderCover(k, fmt = opt.format) {
   const P = info();
   const used = opt.style === 'poster' ? 1 : 3;
   const ids = cover.slice(0, used);
-  const bm = await Promise.all(ids.map(id => id ? getBmp(id, Math.min(W, 1400) * k * (used === 1 ? 1.5 : 1)) : null));
+  const bm = await Promise.all(ids.map(id => id ? getBmp(id, coverW(id, W * k, H * k)) : null));
   const { c, ctx } = mkCanvas(W, H, k);
   const L = { W, H, ctx, T, fam, P, bm, s: Math.sqrt(W * H) / 2048, k };
   ctx.fillStyle = rgb(T.bg); ctx.fillRect(0, 0, W, H);
@@ -3538,7 +3596,7 @@ async function imagePreview(id) {
 const FIELD_IDS = ['project', 'ptype', 'address', 'investor', 'design_by', 'date', 'tagline', 'highlights', 'subtitle', 'mode'];
 let projId = null, projName = '';
 function layoutData(useIds) {
-  const key = id => useIds ? id : imgs.get(id).name;
+  const key = id => useIds ? id : (imgs.get(id).path || imgs.get(id).name);
   return { v: 1, app: 'Xpress Render', savedAt: new Date().toISOString(), folder: folderName,
     fields: Object.fromEntries(FIELD_IDS.map(i => [i, $(i).value])),
     opt: { style: opt.style, format: opt.format, theme: opt.theme, font: opt.font, logoScale: opt.logoScale },
@@ -3561,6 +3619,7 @@ function applyLayout(L, byKey) {
     if (files.length) ns.push({ id: uid(), key: s.key || uid(), sort: s.sort || null, floor_vi: s.floor_vi || '', floor_en: s.floor_en || '', vi: s.vi || '', en: s.en || '', note: s.note || '', files });
   }
   const rest = [...new Set(byKey.values())].filter(id => !used.has(id)).map(id => imgs.get(id)).filter(Boolean);
+  used.forEach(id => a3.known.add(id)); rest.forEach(im => a3.known.delete(im.id));
   sections = ns; mergeGroups(planGroups(rest));
   cover = [0, 1, 2].map(i => byKey.get((L.cover || [])[i]) || null); coverAuto = !!L.coverAuto;
   if (L.fields) for (const [k2, v] of Object.entries(L.fields)) if (FIELD_IDS.includes(k2) && typeof v === 'string') $(k2).value = v;
@@ -3584,6 +3643,13 @@ function scheduleAuto() {
   clearTimeout(autoTimer);
   autoTimer = setTimeout(() => { if (holdAuto || !folderName || !totalImgs()) return; try { localStorage.setItem(layoutKey(folderName), JSON.stringify(layoutData(false))); } catch (e) {} }, 800);
 }
+// khoá theo đường dẫn trong thư mục; bố cục lưu từ bản cũ chỉ có tên file nên vẫn tra được theo tên; '\0id' để không ảnh nào bị rơi
+function folderKeys() {
+  const m = new Map(), ids = sections.flatMap(s => s.files);
+  for (const id of ids) { m.set('\0' + id, id); const p = imgs.get(id).path; if (p) m.set(p, id); }
+  for (const id of ids) { const n = imgs.get(id).name; if (!m.has(n)) m.set(n, id); }
+  return m;
+}
 function offerFolderLayout(dir) {
   let L = null; try { L = JSON.parse(localStorage.getItem(layoutKey(dir)) || 'null'); } catch (e) {}
   if (!L || !L.sections?.length) return;
@@ -3591,7 +3657,7 @@ function offerFolderLayout(dir) {
   const when = new Date(L.savedAt); const bar = $('layoutBar');
   bar.innerHTML = `<span>Thư mục <b></b> có bố cục anh đã sửa lần trước (lúc ${when.getHours()}:${String(when.getMinutes()).padStart(2, '0')} ngày ${when.getDate()}/${when.getMonth() + 1}).</span><span class="tools"><button class="pri sm" id="lyUse">Dùng lại bố cục cũ</button><button class="sm" id="lyNo">Giữ nhóm tự động</button></span>`;
   bar.querySelector('b').textContent = dir; bar.hidden = false;
-  $('lyUse').onclick = () => { bar.hidden = true; holdAuto = false; push(); const m = new Map(); for (const s of sections) for (const id of s.files) m.set(imgs.get(id).name, id); applyLayout(L, m); flash('pdfMsg', 'Đã dùng lại bố cục cũ.', 'ok'); };
+  $('lyUse').onclick = () => { bar.hidden = true; holdAuto = false; push(snapAll()); applyLayout(L, folderKeys()); flash('pdfMsg', 'Đã dùng lại bố cục cũ.', 'ok'); };
   $('lyNo').onclick = () => { bar.hidden = true; holdAuto = false; scheduleAuto(); };
 }
 // lưu dự án trong máy (IndexedDB)
@@ -3619,23 +3685,26 @@ async function renderProjects() {
 }
 async function saveProject() {
   if (!totalImgs()) return;
-  const ids = sections.flatMap(s => s.files);
+  let note = '';
+  try { flash('projMsg', 'Đang lưu dự án…', ''); const all = sections.flatMap(s => s.files); await pinAll(all); note = await staleNote(all); }
+  catch (e) { flash('projMsg', 'Chưa lưu được: ' + e.message, 'bad'); flash('pdfMsg', 'Chưa lưu được dự án: ' + e.message, 'bad'); return; }
+  const ids = sections.flatMap(s => s.files); if (!ids.length) return;
   const name = v$('project') || folderName || ('Dự án ' + fmtTime(new Date().toISOString()));
   const id = projId || uid(), savedAt = new Date().toISOString();
   const thumbId = cover.find(Boolean) || ids[0];
   const meta = { id, name, savedAt, count: ids.length, thumb: imgs.get(thumbId)?.thumbBlob || null };
-  const data = { id, layout: layoutData(true), files: ids.map(i => ({ key: i, name: imgs.get(i).name, file: imgs.get(i).file })) };
+  const data = { id, layout: layoutData(true), files: ids.map(i => ({ key: i, name: imgs.get(i).name, path: imgs.get(i).path || '', file: imgs.get(i).file })) };
   flash('projMsg', 'Đang lưu dự án…', '');
   try {
     await dbRun(['meta', 'data'], 'readwrite', t => { t.objectStore('meta').put(meta); t.objectStore('data').put(data); });
     projId = id; projName = name;
-    flash('projMsg', `Đã lưu dự án ${name} (${ids.length} ảnh) lúc ${fmtTime(savedAt)}.`, 'ok'); flash('pdfMsg', `Đã lưu dự án ${name}.`, 'ok');
+    flash('projMsg', `Đã lưu dự án ${name} (${ids.length} ảnh) lúc ${fmtTime(savedAt)}.${note}`, note ? 'bad' : 'ok'); flash('pdfMsg', `Đã lưu dự án ${name}.${note}`, note ? 'bad' : 'ok');
     renderProjects();
   } catch (e) { flash('projMsg', 'Chưa lưu được: ' + (e?.name === 'QuotaExceededError' ? 'máy hết chỗ lưu cho app. Anh xoá bớt dự án cũ hoặc tải file .zip.' : (e?.message || e)), 'bad'); }
 }
 function loadFiles(files, layout) {
   clearBmpCache(); sections = []; cover = [null, null, null]; coverAuto = true;
-  for (const f of files) imgs.set(f.key, { id: f.key, file: f.file, name: f.name, w: 0, h: 0, url: '' });
+  for (const f of files) imgs.set(f.key, { id: f.key, file: f.file, name: f.name, path: f.path || '', w: 0, h: 0, url: '' });
   const m = new Map(files.map(f => [f.key, f.key]));
   holdAuto = false; $('layoutBar').hidden = true;
   applyLayout(layout, m);
@@ -3646,7 +3715,7 @@ async function openProject(id) {
   try {
     const d = await dbRun(['data', 'meta'], 'readonly', (t, done) => { const out = {}; t.objectStore('data').get(id).onsuccess = e => { out.data = e.target.result; }; t.objectStore('meta').get(id).onsuccess = e => { out.meta = e.target.result; done(out); }; });
     if (!d?.data) throw new Error('không tìm thấy dữ liệu');
-    push(); loadFiles(d.data.files, d.data.layout); projId = id; projName = d.meta?.name || '';
+    push(snapAll()); loadFiles(d.data.files, d.data.layout); projId = id; projName = d.meta?.name || '';
     flash('projMsg', `Đã mở dự án ${projName}: ${d.data.files.length} ảnh.`, 'ok');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   } catch (e) { flash('projMsg', 'Không mở được dự án: ' + (e?.message || e), 'bad'); }
@@ -3704,7 +3773,8 @@ const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'i
 async function exportZip() {
   const ids = sections.flatMap(s => s.files); if (!ids.length) return;
   const name = v$('project') || folderName || 'Du an';
-  const files = ids.map((id, i) => ({ key: id, name: imgs.get(id).name, path: `images/${String(i + 1).padStart(3, '0')}_${imgs.get(id).name}` }));
+  try { await pinAll(ids); } catch (e) { flash('projMsg', 'Không đóng gói được: ' + e.message, 'bad'); return; }
+  const files = ids.map((id, i) => ({ key: id, name: imgs.get(id).name, dir: imgs.get(id).path || '', path: `images/${String(i + 1).padStart(3, '0')}_${imgs.get(id).name}` }));
   const proj = { app: 'Xpress Render', v: 1, name, layout: layoutData(true), files };
   const entries = [{ name: 'project.json', blob: new Blob([JSON.stringify(proj)], { type: 'application/json' }) }, ...files.map(f => ({ name: f.path, blob: imgs.get(f.key).file }))];
   let done = 0;
@@ -3723,8 +3793,8 @@ async function importZip(file) {
     if (ents.some(e => e.method !== 0)) throw new Error('file zip đã bị nén lại bằng phần mềm khác, anh dùng đúng file app tải về');
     const proj = JSON.parse(await pj.blob.text());
     const byPath = new Map(ents.map(e => [e.name, e]));
-    const files = proj.files.filter(f => byPath.has(f.path)).map(f => { const ext = (f.name.split('.').pop() || '').toLowerCase(); return { key: f.key, name: f.name, file: new File([byPath.get(f.path).blob], f.name, { type: MIME[ext] || '' }) }; });
-    push(); loadFiles(files, proj.layout); projId = null; projName = proj.name || '';
+    const files = proj.files.filter(f => byPath.has(f.path)).map(f => { const ext = (f.name.split('.').pop() || '').toLowerCase(); return { key: f.key, name: f.name, path: f.dir || '', file: new File([byPath.get(f.path).blob], f.name, { type: MIME[ext] || '' }) }; });
+    push(snapAll()); loadFiles(files, proj.layout); projId = null; projName = proj.name || '';
     flash('projMsg', `Đã mở file dự án ${projName}: ${files.length} ảnh. Bấm Lưu dự án để giữ lại trên máy này.`, 'ok');
   } catch (e) { flash('projMsg', 'Không mở được: ' + (e?.message || e), 'bad'); }
 }
@@ -3824,12 +3894,21 @@ function renderSecs() {
   </section>`).join('');
   $('bUndo').disabled = !hist.length;
 }
-function renderAll() { renderSecs(); renderSlots(); renderPool(); schedulePreview(); scheduleAuto(); $('bSave').disabled = $('bZip').disabled = !totalImgs(); $('home').hidden = totalImgs() > 0; if (!$('a3').hidden) { a3Sync(); renderA3(); } }
+function renderAll() { renderSecs(); renderSlots(); renderPool(); schedulePreview(); scheduleAuto(); $('bSave').disabled = $('bZip').disabled = !totalImgs(); $('home').hidden = totalImgs() > 0; a3Sync(); renderA3(); }
 
 /* ============================ hoàn tác ============================ */
 const snap = () => JSON.stringify({ sections, cover, coverAuto, a3p: a3.pages, a3t: a3.touched });
+// mở dự án, xoá hết, dùng lại bố cục: nhớ cả dự án đang làm để Hoàn tác không ghi đè nhầm dự án khác
+const snapAll = () => JSON.stringify({ ...JSON.parse(snap()), all: { projId, projName, folderName, fields: Object.fromEntries(FIELD_IDS.map(i => [i, $(i).value])), opt: { ...opt },
+  a3: { border: a3.border, mm: a3.mm, gap: a3.gap, dpi: a3.dpi, cover: a3.cover, toc: a3.toc, contact: a3.contact, cap: a3.cap } } });
+function restoreAll(S) {
+  ({ projId, projName, folderName } = S); holdAuto = false; $('layoutBar').hidden = true;
+  for (const [i, v] of Object.entries(S.fields)) $(i).value = v;
+  Object.assign(opt, S.opt); $('logoScale').value = opt.logoScale; $('logoOut').textContent = opt.logoScale + '%';
+  Object.assign(a3, S.a3); renderOptions();
+}
 function push(st = snap()) { hist.push(st); if (hist.length > 60) hist.shift(); $('bUndo').disabled = false; }
-function undo() { const st = hist.pop(); if (!st) return; const o = JSON.parse(st); sections = o.sections; cover = o.cover; coverAuto = o.coverAuto; if (o.a3p) { a3.pages = o.a3p; a3.touched = o.a3t; a3.sel = Math.min(a3.sel, Math.max(0, a3.pages.length - 1)); } renderAll(); }
+function undo() { const st = hist.pop(); if (!st) return; const o = JSON.parse(st); if (o.all) restoreAll(o.all); sections = o.sections; cover = o.cover; coverAuto = o.coverAuto; if (o.a3p) { a3.pages = o.a3p; a3.touched = o.a3t; a3.sel = Math.min(a3.sel, Math.max(0, a3.pages.length - 1)); } renderAll(); }
 
 function autoCover() { if (!coverAuto) return; const f = sections.filter(s => s.files.length).map(s => s.files[0]).slice(0, 3); cover = [f[0] || null, f[1] || null, f[2] || null]; }
 function cleanup() {
@@ -3841,6 +3920,8 @@ function cleanup() {
 
 /* ============================ thêm ảnh ============================ */
 let thumbQ = [], thumbBusy = 0;
+const dropPath = new WeakMap(); // đường dẫn của file thả vào (webkitRelativePath chỉ có khi chọn thư mục)
+const relPath = f => (dropPath.get(f) || f.webkitRelativePath || '').split('/').filter(Boolean).slice(1).join('/');
 async function addFiles(list, dirName) {
   const files = [...list].filter(f => EXT.test(f.name) && !f.name.startsWith('.'));
   const skipped = [...list].length - files.length;
@@ -3848,7 +3929,7 @@ async function addFiles(list, dirName) {
   if (dirName && !folderName) folderName = dirName;
   push();
   const fresh = !totalImgs();
-  const add = files.map(f => { const im = { id: uid(), file: f, name: f.name, w: 0, h: 0, url: '' }; imgs.set(im.id, im); return im; });
+  const add = files.map(f => { const im = { id: uid(), file: f, name: f.name, path: relPath(f), w: 0, h: 0, url: '' }; imgs.set(im.id, im); return im; });
   mergeGroups(planGroups(add));
   autoCover();
   if (fresh && dirName) offerFolderLayout(dirName);
@@ -3859,12 +3940,13 @@ async function addFiles(list, dirName) {
 function pumpThumbs() {
   while (thumbBusy < 3 && thumbQ.length) {
     const id = thumbQ.shift(); thumbBusy++;
-    makeThumb(id).finally(() => { thumbBusy--; if (!thumbQ.length && !thumbBusy) { renderSecs(); renderSlots(); renderPool(); schedulePreview(); } pumpThumbs(); });
+    makeThumb(id).finally(() => { thumbBusy--; if (!thumbQ.length && !thumbBusy) { a3Settle(); renderSecs(); renderSlots(); renderPool(); schedulePreview(); } pumpThumbs(); });
   }
 }
 async function makeThumb(id) {
   const im = imgs.get(id); if (!im) return;
   try {
+    await pin(im);
     const b = await createImageBitmap(im.file);
     im.w = b.width; im.h = b.height;
     const tw0 = 320, th = Math.max(1, Math.round(b.height * tw0 / b.width));
@@ -3881,7 +3963,7 @@ async function makeThumb(id) {
   }
 }
 async function readEntries(entry, out, prefix) {
-  if (entry.isFile) { await new Promise(r => entry.file(f => { out.push(f); r(); }, r)); return; }
+  if (entry.isFile) { await new Promise(r => entry.file(f => { dropPath.set(f, entry.fullPath); out.push(f); r(); }, r)); return; }
   if (entry.isDirectory) {
     const rd = entry.createReader();
     for (;;) { const batch = await new Promise(r => rd.readEntries(r, () => r([]))); if (!batch.length) break; for (const e of batch) await readEntries(e, out); }
@@ -4027,7 +4109,7 @@ let clearArm = 0;
 $('bClear').onclick = () => {
   if (!clearArm) { clearArm = setTimeout(() => { clearArm = 0; $('bClear').textContent = 'Xoá hết ảnh'; }, 4000); $('bClear').textContent = 'Bấm lần nữa để xoá hết'; return; }
   clearTimeout(clearArm); clearArm = 0; $('bClear').textContent = 'Xoá hết ảnh';
-  push(); sections = []; cover = [null, null, null]; coverAuto = true; folderName = ''; projId = null; holdAuto = false; $('layoutBar').hidden = true; clearBmpCache(); renderAll();
+  push(snapAll()); sections = []; cover = [null, null, null]; coverAuto = true; folderName = ''; projId = null; holdAuto = false; $('layoutBar').hidden = true; clearBmpCache(); renderAll();
 };
 for (const id of ['project', 'ptype', 'address', 'investor', 'design_by', 'date', 'tagline', 'highlights', 'subtitle']) $(id).addEventListener('input', () => { schedulePreview(250); scheduleAuto(); if (id === 'design_by' || id === 'subtitle') saveProfile(); });
 $('font').onchange = () => { fontTouched = true; opt.font = $('font').value; saveProfile(); schedulePreview(0); };
@@ -4154,7 +4236,7 @@ const LAYOUTS = {
   l4b: { n: 4, name: '1 lớn + 3 nhỏ', r: [[0, 0, .66, 1], [.66, 0, .34, 1 / 3], [.66, 1 / 3, .34, 1 / 3], [.66, 2 / 3, .34, 1 / 3]] },
 };
 const BORDERS = { bleed: 'Tràn viền', thin: 'Viền mỏng', wide: 'Viền rộng' };
-const a3 = { pages: [], sel: 0, slot: -1, touched: false, border: 'wide', mm: { thin: 6, wide: 14 }, gap: 4, dpi: 200, cover: true, toc: true, contact: false, cap: true };
+const a3 = { known: new Set(), pages: [], sel: 0, slot: -1, touched: false, border: 'wide', mm: { thin: 6, wide: 14 }, gap: 4, dpi: 200, cover: true, toc: true, contact: false, cap: true };
 const isPortrait = id => { const im = imgs.get(id); return im && im.h > im.w * 1.05; };
 function a3Chunks(ids) {
   const n = ids.length; if (!n) return [];
@@ -4178,13 +4260,30 @@ function a3Auto() {
   a3.pages = [];
   for (const s of sections) for (const ch of a3Chunks(s.files)) { const pk = a3Pick(ch); a3.pages.push({ id: uid(), sid: s.id, layout: pk.layout, slots: pk.slots.slice() }); }
   a3.sel = Math.min(a3.sel, Math.max(0, a3.pages.length - 1)); a3.slot = -1; a3.touched = false;
+  for (const s of sections) for (const id of s.files) a3.known.add(id);
 }
 function a3Sync() {
   // bỏ ảnh đã xoá, giữ bố cục anh đã chỉnh; chưa chỉnh thì dàn lại theo ảnh mới
   if (!a3.touched) { a3Auto(); return; }
   const live = new Set(sections.flatMap(s => s.files));
   for (const p of a3.pages) p.slots = p.slots.map(id => id && live.has(id) ? id : null);
+  // ảnh mới thêm: tự xếp vào trang mới ngay sau phòng của nó
+  const placed = new Set(a3.pages.flatMap(p => p.slots)), cur = a3.pages[a3.sel]; let at = 0;
+  for (const s of sections) {
+    a3.pages.forEach((p, i) => { if (a3Sec(p) === s) at = i + 1; });
+    const fresh = s.files.filter(id => !a3.known.has(id) && !placed.has(id));
+    for (const ch of a3Chunks(fresh)) { const pk = a3Pick(ch); a3.pages.splice(at++, 0, { id: uid(), sid: s.id, layout: pk.layout, slots: pk.slots.slice(), auto: true }); }
+    s.files.forEach(id => a3.known.add(id));
+  }
+  if (cur) a3.sel = a3.pages.indexOf(cur);
 }
+// có kích thước ảnh rồi mới biết ảnh dọc hay ngang: chọn lại bố cục cho các trang app tự dàn
+function a3Settle() {
+  if (!a3.touched) a3Auto();
+  else for (const p of a3.pages) if (p.auto) { delete p.auto; const ids = p.slots.filter(Boolean); if (ids.length === p.slots.length) Object.assign(p, a3Pick(ids)); }
+  renderA3();
+}
+function a3Unused() { const on = new Set(a3.pages.flatMap(p => p.slots)); return sections.flatMap(s => s.files).filter(id => !on.has(id)).length; }
 function a3Sec(p) {
   const id = p.slots.find(Boolean);
   return (id && secOf(id)) || sections.find(s => s.id === p.sid) || null;
@@ -4214,7 +4313,7 @@ async function renderA3Page(p, Wpx, num, opts = {}) {
   const rects = a3Rects(p, G);
   for (let i = 0; i < rects.length; i++) {
     const r = rects[i], id = p.slots[i];
-    const b = id ? await getBmp(id, Math.min(4096, r.w * (r.h > r.w ? 1.6 : 1.15))) : null;
+    const b = id ? await getBmp(id, coverW(id, r.w, r.h)) : null;
     if (b) drawCoverImg(ctx, b, r.x, r.y, r.w, r.h, T);
     else if (opts.empty) { ctx.fillStyle = T.dark ? 'rgba(255,255,255,.06)' : 'rgba(0,0,0,.06)'; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.strokeStyle = T.dark ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.3)'; ctx.setLineDash([10 * G.u / 4, 8 * G.u / 4]); ctx.lineWidth = Math.max(1, G.u * .4); ctx.strokeRect(r.x + 1, r.y + 1, r.w - 2, r.h - 2); ctx.setLineDash([]);
       const fs = Math.max(10, 5 * G.u); ctx.font = `500 ${fs}px Montserrat, sans-serif`; ctx.fillStyle = T.dark ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.45)'; ctx.textAlign = 'center'; ctx.fillText('Kéo ảnh vào đây', r.x + r.w / 2, r.y + r.h / 2); ctx.textAlign = 'left'; }
@@ -4310,7 +4409,7 @@ function a3Place(i, id) {
 }
 $('a3Layouts').onclick = e => {
   const b = e.target.closest('[data-lay]'), p = a3.pages[a3.sel]; if (!b || !p) return;
-  push(); p.layout = b.dataset.lay; const n = LAYOUTS[p.layout].n;
+  push(); delete p.auto; p.layout = b.dataset.lay; const n = LAYOUTS[p.layout].n;
   p.slots = p.slots.filter(Boolean); while (p.slots.length < n) p.slots.push(null);
   p.slots = p.slots.slice(0, n); a3Touch();
 };
@@ -4355,7 +4454,7 @@ $('a3Del').onclick = () => {
   clearTimeout(a3DelArm); a3DelArm = 0; $('a3Del').textContent = 'Xoá trang';
   push(); a3.pages.splice(a3.sel, 1); a3.sel = Math.max(0, Math.min(a3.sel, a3.pages.length - 1)); a3Touch();
 };
-$('a3Border').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; a3.border = b.dataset.b; a3Touch(); };
+$('a3Border').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; a3.border = b.dataset.b; renderA3(); scheduleAuto(); };
 $('a3Mm').oninput = () => { if (a3.border !== 'bleed') { a3.mm[a3.border] = +$('a3Mm').value; $('a3MmOut').textContent = a3.mm[a3.border] + ' mm'; clearTimeout(a3Mm.t); a3Mm.t = setTimeout(() => { renderA3Pages(); drawA3(); scheduleAuto(); }, 120); } };
 const a3Mm = {};
 $('a3Gap').oninput = () => { a3.gap = +$('a3Gap').value; $('a3GapOut').textContent = a3.gap + ' mm'; clearTimeout(a3Mm.g); a3Mm.g = setTimeout(() => { renderA3Pages(); drawA3(); scheduleAuto(); }, 120); };
@@ -4366,7 +4465,11 @@ async function exportA3() {
   if (exporting) return; const L = a3List(); if (!a3.pages.length) return;
   exporting = true; $('a3Pdf').disabled = true; $('a3Bar').hidden = false;
   const bar = $('a3Bar').firstElementChild, Wpx = Math.round(A3MM.w / 25.4 * a3.dpi), out = [];
+  let note = '';
   try {
+    const used = [...new Set(a3.pages.flatMap(p => p.slots).concat(a3.cover ? cover : []).filter(Boolean))];
+    await pinAll(used); note = await staleNote(used); strictImg = true;
+    const left = a3Unused(); if (left) note = ` Còn ${left} ảnh trong kho chưa nằm ở trang nào.` + note;
     clearBmpCache();
     for (let i = 0; i < L.out.length; i++) {
       const q = L.out[i];
@@ -4380,9 +4483,9 @@ async function exportA3() {
     const proj = v$('project'), pdf = buildPdf(out, (proj || folderName || 'Ban in A3').toUpperCase());
     const name = `${fileSafe(proj.toUpperCase()) || fileSafe(folderName) || 'DU AN'}_Ban in A3.pdf`, mb = (pdf.size / 1e6).toFixed(1);
     flash('a3Msg', `Đã dựng ${out.length} trang A3, ${mb} MB. Đang mở hộp lưu file…`, 'ok');
-    if (await offer(pdf, name, 'a3Msg')) flash('a3Msg', `Đã lưu ${name}: ${out.length} trang A3 ngang, ${mb} MB.`, 'ok');
+    if (await offer(pdf, name, 'a3Msg')) flash('a3Msg', `Đã lưu ${name}: ${out.length} trang A3 ngang, ${mb} MB.${note}`, note ? 'bad' : 'ok');
   } catch (e) { console.error(e); flash('a3Msg', 'Lỗi khi xuất bản in A3: ' + e.message, 'bad'); }
-  exporting = false; $('a3Pdf').disabled = !a3.pages.length; setTimeout(() => { $('a3Bar').hidden = true; bar.style.width = 0; }, 1500);
+  strictImg = false; exporting = false; $('a3Pdf').disabled = !a3.pages.length; setTimeout(() => { $('a3Bar').hidden = true; bar.style.width = 0; }, 1500);
 }
 $('a3Pdf').onclick = exportA3;
 window.__a3 = { a3, a3Auto, renderA3Page, exportA3, LAYOUTS };
@@ -4390,7 +4493,7 @@ window.__a3 = { a3, a3Auto, renderA3Page, exportA3, LAYOUTS };
 /* ---- chọn chế độ: hồ sơ PDF / bản in A3 ---- */
 function setTab(t) {
   document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === t));
-  $('pdfWork').hidden = t !== 'pdf'; $('a3').hidden = t !== 'a3'; document.body.classList.toggle('a3mode', t === 'a3');
+  $('pdfWork').hidden = t !== 'pdf'; $('a3').hidden = t !== 'a3'; $('bPdf').textContent = t === 'a3' ? 'Xuất PDF A3' : 'Xuất PDF'; document.body.classList.toggle('a3mode', t === 'a3');
   if (t === 'a3') { a3Sync(); renderA3(); }
   try { localStorage.setItem('xpress.tab', t); } catch (e) {}
 }
@@ -4546,7 +4649,10 @@ async function exportPdf() {
   if (exporting) return; const list = pageList(); if (!list.length) return;
   exporting = true; $('bPdf').disabled = true; $('pbar').hidden = false;
   const bar = $('pbar').firstElementChild, full = isFull(), qual = $('quality').value, wm = wmSettings();
+  let note = '';
   try {
+    const used = [...new Set(sections.flatMap(s => s.files).concat(full ? cover : []).filter(Boolean))];
+    await pinAll(used); note = await staleNote(used); strictImg = true;
     let pdf, out;
     const passes = PASSES[qual] || PASSES.hq;
     for (let pi = 0; pi < passes.length; pi++) {
@@ -4573,11 +4679,11 @@ async function exportPdf() {
     const mb = (pdf.size / 1e6).toFixed(1);
     const warn = qual === 'zalo' && pdf.size > 24.5e6 ? ' File vẫn trên 25 MB vì nhiều ảnh, anh chia làm 2 lần gửi nhé.' : '';
     flash('pdfMsg', `Đã dựng ${out.length} trang, ${mb} MB. Đang mở hộp lưu file…`, 'ok');
-    if (await offer(pdf, name, 'pdfMsg')) flash('pdfMsg', `Đã lưu ${name}: ${out.length} trang, ${mb} MB.${warn}`, warn ? 'bad' : 'ok');
+    if (await offer(pdf, name, 'pdfMsg')) flash('pdfMsg', `Đã lưu ${name}: ${out.length} trang, ${mb} MB.${warn}${note}`, warn || note ? 'bad' : 'ok');
   } catch (e) { console.error(e); flash('pdfMsg', 'Lỗi khi xuất PDF: ' + e.message, 'bad'); }
-  exporting = false; $('bPdf').disabled = !totalImgs(); setTimeout(() => { $('pbar').hidden = true; bar.style.width = 0; }, 1500);
+  strictImg = false; exporting = false; $('bPdf').disabled = !totalImgs(); setTimeout(() => { $('pbar').hidden = true; bar.style.width = 0; }, 1500);
 }
-$('bPdf').onclick = exportPdf;
+$('bPdf').onclick = () => $('a3').hidden ? exportPdf() : exportA3();
 $('bJpg').onclick = async () => {
   flash('jpgMsg', 'Đang dựng ảnh bìa…', '');
   try {
@@ -4668,8 +4774,9 @@ checkLicenseOnStart().then(refreshRevoked);
 setInterval(refreshRevoked, 3 * 3600 * 1000);
 addEventListener('online', refreshRevoked);
 /* ============================ phiên bản & cập nhật ============================ */
-const APP_VERSION = '1.9.2';
+const APP_VERSION = '1.9.3';
 const CHANGELOG = [
+  { v: '1.9.3', d: '29/12/2026', items: ['Render đè lên ảnh đã thêm không còn làm mất ảnh khi xuất hoặc lưu dự án', 'Hoàn tác sau khi mở dự án khác không còn ghi đè nhầm dự án', 'Ảnh trùng tên ở các thư mục con không bị mất, tự chia tầng theo tên thư mục con', 'Bản in A3: ảnh thêm sau tự vào trang, ảnh nét hơn, nút Xuất PDF trên cùng xuất đúng bản A3', 'Nhận đúng tầng trệt, hầm, lửng, thượng và phòng vệ sinh theo phòng'] },
   { v: '1.9.2', d: '29/12/2026', items: ['Sửa giao diện: ẩn thẻ chọn việc khi đã có ảnh, bỏ ô thừa, nút to dễ bấm hơn, danh sách trang A3 rõ hơn, khung thả ảnh gọn lại'] },
   { v: '1.9.1', d: '29/12/2026', items: ['Bỏ nhật ký cập nhật và thông báo bản mới khỏi màn hình người dùng'] },
   { v: '1.9.0', d: '29/12/2026', items: ['Bản in A3 ngang: tự dàn trang theo phòng, 8 bố cục, kéo thả ảnh, thêm hoặc xoá trang, bìa và mục lục A3', 'Chọn viền: tràn viền, viền mỏng, viền rộng, chỉnh độ rộng viền và khe giữa ảnh', 'Hồ sơ PDF gộp 2 đến 3 ảnh mỗi trang, giữ nguyên khung ảnh', 'Giao diện gọn hơn: màn hình chọn công việc, các mục cài đặt gập lại được'] },
