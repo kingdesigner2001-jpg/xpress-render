@@ -1,0 +1,3 @@
+# Danh sách mã kích hoạt Xpress Render đã thu hồi.
+# Mỗi dòng một mã thu hồi (10 ký tự, lấy ở trang Cấp mã kích hoạt, nút Thu hồi).
+# Có thể ghi chú sau dấu #, ví dụ: ABCDE12345  # Anh A, thu hồi 29/12/2026

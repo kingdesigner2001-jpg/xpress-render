@@ -4185,6 +4185,15 @@ function machineId() {
 const fmtMid = m => m ? m.slice(0, 4) + '-' + m.slice(4) : 'không lưu được';
 const todayLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const fmtDateVN = s => s ? s.split('-').reverse().join('/') : '';
+/* thu hồi mã: danh sách mã bị thu hồi nằm ở revoked.txt trong kho GitHub, app tải khi có mạng và nhớ lại */
+const REV_URL = 'https://raw.githubusercontent.com/kingdesigner2001-jpg/xpress-render/main/revoked.txt', REV_KEY = 'xpress.revoked';
+function parseRevoked(t) { const s = new Set(); for (const line of String(t || '').split(/\r?\n/)) { const m = line.replace(/#.*/, '').toUpperCase().match(/[0-9A-Z]{10}/); if (m) s.add(m[0]); } return s; }
+let revoked = parseRevoked((() => { try { return localStorage.getItem(REV_KEY); } catch (e) { return ''; } })());
+async function licId(code) {
+  const raw = unb32((code || '').trim().replace(/^XR-?/i, '')); if (!raw) return '';
+  return b32(new Uint8Array(await crypto.subtle.digest('SHA-256', raw))).slice(0, 10);
+}
+const REVOKED_WHY = 'Mã kích hoạt này đã bị thu hồi. Anh liên hệ người cung cấp app để được cấp mã mới.';
 async function verifyLicense(code) {
   const bad = { ok: false, why: 'Mã kích hoạt không đúng. Anh kiểm tra lại đã chép đủ chưa.' };
   try {
@@ -4198,7 +4207,9 @@ async function verifyLicense(code) {
     if (ver !== '1') return bad;
     if (mid && mid !== machineId()) return { ok: false, why: 'Mã này được cấp cho máy khác. Anh gửi Mã máy ở trên để được cấp mã mới.' };
     if (exp && todayLocal() > exp) return { ok: false, why: `Mã đã hết hạn ngày ${fmtDateVN(exp)}. Anh liên hệ người cung cấp app để gia hạn.` };
-    return { ok: true, name, exp, mid };
+    const id = await licId(code);
+    if (revoked.has(id)) return { ok: false, why: REVOKED_WHY, revoked: true };
+    return { ok: true, name, exp, mid, id };
   } catch (e) { return { ok: false, why: 'Máy này chưa kiểm tra được mã (' + (e?.message || e) + ').' }; }
 }
 let license = null;
@@ -4225,10 +4236,25 @@ async function checkLicenseOnStart() {
   if (saved) { const r = await verifyLicense(saved); if (r.ok) { license = r; $('lock').hidden = true; return; } showLockForm(r.why, false); return; }
   showLockForm('Nhập mã kích hoạt để dùng app.', false);
 }
-checkLicenseOnStart();
+async function refreshRevoked() {
+  if (!needLicense || !navigator.onLine) return;
+  try {
+    const r = await fetch(REV_URL + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return;
+    const t = await r.text(); try { localStorage.setItem(REV_KEY, t); } catch (e) {}
+    revoked = parseRevoked(t);
+  } catch (e) { return; }
+  if (license && revoked.has(license.id)) {
+    try { localStorage.removeItem(LIC_KEY); } catch (e) {}
+    license = null; showLockForm(REVOKED_WHY, false);
+  }
+}
+checkLicenseOnStart().then(refreshRevoked);
+setInterval(refreshRevoked, 3 * 3600 * 1000);
+addEventListener('online', refreshRevoked);
 /* ============================ phiên bản & cập nhật ============================ */
-const APP_VERSION = '1.8.1';
+const APP_VERSION = '1.8.2';
 const CHANGELOG = [
+  { v: '1.8.2', d: '29/12/2026', items: ['Thu hồi mã kích hoạt: mã bị thu hồi sẽ khoá app khi máy có mạng'] },
   { v: '1.8.1', d: '29/12/2026', items: ['Thêm bộ cài nhẹ khoảng 1 MB, khi cài tự tải phần còn lại'] },
   { v: '1.8.0', d: '29/12/2026', items: ['Nhúng sẵn 5 font có tiếng Việt, chữ luôn đúng kể cả khi không có mạng', 'Bộ mẫu thương hiệu: lưu kiểu bìa, tone, font, logo, liên hệ để dùng lại, xuất ra file để chuyển máy'] },
   { v: '1.7.0', d: '29/12/2026', items: ['Thêm mã kích hoạt: cần mã do Xpress Design cấp mới dùng được app', 'Mục Cập nhật hiện thông tin kích hoạt và Mã máy'] },
