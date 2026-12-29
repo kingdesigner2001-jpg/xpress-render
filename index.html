@@ -380,8 +380,6 @@ footer{max-width:1500px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
     <div class="pvhead"><h2 id="updTitle">Cập nhật</h2><button id="updClose">Đóng</button></div>
     <p class="hint" id="updNow"></p>
     <div id="updInstall"></div>
-    <h2 style="margin-top:14px">Nhật ký cập nhật</h2>
-    <div id="updLog"></div>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -4664,8 +4662,9 @@ checkLicenseOnStart().then(refreshRevoked);
 setInterval(refreshRevoked, 3 * 3600 * 1000);
 addEventListener('online', refreshRevoked);
 /* ============================ phiên bản & cập nhật ============================ */
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.9.1';
 const CHANGELOG = [
+  { v: '1.9.1', d: '29/12/2026', items: ['Bỏ nhật ký cập nhật và thông báo bản mới khỏi màn hình người dùng'] },
   { v: '1.9.0', d: '29/12/2026', items: ['Bản in A3 ngang: tự dàn trang theo phòng, 8 bố cục, kéo thả ảnh, thêm hoặc xoá trang, bìa và mục lục A3', 'Chọn viền: tràn viền, viền mỏng, viền rộng, chỉnh độ rộng viền và khe giữa ảnh', 'Hồ sơ PDF gộp 2 đến 3 ảnh mỗi trang, giữ nguyên khung ảnh', 'Giao diện gọn hơn: màn hình chọn công việc, các mục cài đặt gập lại được'] },
   { v: '1.8.2', d: '29/12/2026', items: ['Thu hồi mã kích hoạt: mã bị thu hồi sẽ khoá app khi máy có mạng'] },
   { v: '1.8.1', d: '29/12/2026', items: ['Thêm bộ cài nhẹ khoảng 1 MB, khi cài tự tải phần còn lại'] },
@@ -4705,11 +4704,11 @@ function seenVersion() { try { return localStorage.getItem(VKEY); } catch (e) { 
 function markSeen() { try { localStorage.setItem(VKEY, APP_VERSION); } catch (e) {} $('updBadge').hidden = true; }
 function renderUpdate() {
   $('updTitle').textContent = 'Cập nhật · bản ' + APP_VERSION;
-  $('updNow').textContent = XD ? 'Anh đang dùng app Windows. Mỗi lần mở, app tự kiểm tra bản mới trên GitHub, tải ngầm và cài khi anh tắt app. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
+  $('updNow').textContent = XD ? 'Anh đang dùng app Windows. Mỗi lần mở, app tự kiểm tra bản mới, tải ngầm và cài khi tắt app. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
     : isWeb ? 'Anh đang dùng bản web. App tự cập nhật: khi có bản mới, chỉ cần tải lại trang (F5) hoặc mở lại app. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
     : !window.claude ? 'Anh đang mở bản file HTML. Bản này không tự cập nhật: khi có bản mới, anh mở file mới thay file cũ. Nên để file ở một chỗ cố định để dự án đã lưu vẫn còn.'
-    : desk?.fs || desk?.window ? 'Anh đang dùng app đã cài. App tự lên bản mới mỗi lần em sửa: anh chỉ cần đóng rồi mở lại. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
-    : 'App tự lên bản mới mỗi lần em sửa, không cần cài lại. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.';
+    : desk?.fs || desk?.window ? 'App đã cài tự lên bản mới: chỉ cần đóng rồi mở lại. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.'
+    : 'App tự lên bản mới, không cần cài lại. Dự án đã lưu, logo và thông tin công ty vẫn giữ nguyên.';
   const box = $('updInstall');
   const licHtml = needLicense ? `<p class="hint">${license ? `Đã kích hoạt cho <b>${esc(license.name)}</b>${license.exp ? `, dùng đến ${esc(fmtDateVN(license.exp))}` : ', không thời hạn'}.` : 'Chưa kích hoạt.'} Mã máy: ${esc(fmtMid(machineId()))}</p><button class="sm" id="updLic">Đổi mã kích hoạt</button>` : '';
   if (XD) box.innerHTML = `<div class="tools"><button class="pri" id="updCheck">Kiểm tra cập nhật</button>${updState?.state === 'ready' ? '<button id="updRestart">Khởi động lại để cập nhật</button>' : ''}</div><p class="hint" id="updStateLine">${esc(updLine())}</p>`;
@@ -4727,7 +4726,6 @@ function renderUpdate() {
   $('updCheck') && ($('updCheck').onclick = async () => { updState = { state: 'checking' }; renderUpdate(); const r = await XD.checkUpdates().catch(e => ({ state: 'error' })); if (r && r.state !== 'checking') { updState = r; renderUpdate(); } });
   $('updRestart') && ($('updRestart').onclick = () => XD.installUpdate());
   $('updOpen') && ($('updOpen').onclick = () => desk.install.open().catch(() => {}));
-  $('updLog').innerHTML = CHANGELOG.map(c => `<div class="ver"><h3>Bản ${esc(c.v)}<small>${esc(c.d)}${c.v === APP_VERSION ? ' · đang dùng' : ''}</small></h3><ul>${c.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
 }
 function openUpdate() { renderUpdate(); $('upd').classList.add('open'); markSeen(); $('updClose').focus(); }
 $('bUpd').onclick = openUpdate;
@@ -4741,12 +4739,7 @@ function showToast(html, actions) {
 function checkNewVersion() {
   $('verFoot').textContent = APP_VERSION;
   const seen = seenVersion();
-  if (seen === APP_VERSION) return;
-  $('updBadge').hidden = false;
-  if (seen) {
-    const c = CHANGELOG.find(x => x.v === APP_VERSION);
-    showToast(`<span>Xpress Render đã lên bản ${esc(APP_VERSION)}: ${esc(c?.items[0] || '')}.</span>`, [['Xem có gì mới', openUpdate, true], ['Đóng', markSeen]]);
-  } else markSeen();
+  if (seen !== APP_VERSION) markSeen();
 }
 function drawIcon() {
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');

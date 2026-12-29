@@ -1,7 +1,7 @@
 {
   "name": "xpress-render",
   "productName": "Xpress Render",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "Ghép ảnh render nội thất thành hồ sơ PDF trình bày",
   "main": "main.js",
   "author": "Xpress Design",
